@@ -1,1 +1,0 @@
-[Catal](https://github.com/jcbertucci/datawarehouse-datasets/blob/89c7c5d7a664821fd94b5e1132086a885930b5b1/catalogo_fatocancelamento.xlsx)
