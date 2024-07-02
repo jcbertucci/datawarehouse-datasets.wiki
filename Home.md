@@ -1,4 +1,10 @@
 # MVP 2 - Disciplina: Sprint: Engenharia de Dados (40530010057_20240_01)JOSÉ BERTUCC
 ## Análise de Churn de Clientes
-### Para realizar a análise de churn de clientes vou usar uma tabela Clientes, adquirida em um curso online que fiz, a tabela era compacta, dividi ela em Fato e Dimensão e criei novos atributos, como também novas tabelas para obter um conjunto de dados que pode ser atualizado e que me dê uma análise temporal; criei as tabelas: DataCallCenter (tabela Dimensão que agrupa as data de ligação do cliente ao Call Center), DimTempo, para poder realizar análises temporais e criei a ideia de tabela DimCidades que será a lista atualizada de cidades permitidas (imagine uma empresa Brasileira que pretende se expandir Internacionalmente e essas cidades podem mudar com o tempo).
-### As tabelas são divididas seguindo o modelo de Star Schema (Esquema Estrela), donde teremos:  Dimensão Cidades (
+### Passo 1: Defina o Problema a Ser Resolvido
+
+#### Problema: Identificar os fatores que influenciam o cancelamento de assinaturas e prever quais clientes têm maior probabilidade de cancelar suas assinaturas.
+##### Perguntas:
+##### Quais características dos clientes estão mais associadas ao cancelamento?
+##### Como o comportamento de uso influencia o cancelamento?
+##### Qual é a relação entre o tempo como cliente e a probabilidade de cancelamento?
+##### Como diferentes tipos de assinatura e durações de contrato afetam o cancelament
