@@ -7,7 +7,7 @@
 #### Qual é a relação entre o tempo como cliente e a probabilidade de cancelamento?
 #### Como diferentes tipos de assinatura e durações de contrato afetam o cancelamento?
 
-### 2. Escolha da Base de Dados:
+### 2. Base de Dados:
 #### A base de dados definida possui 5 tabelas Fato e Dimensão e foram todas carregadas no GitHub:
 
 ```https://raw.githubusercontent.com/jcbertucci/datawarehouse-datasets/main/DimCliente.xlsx
