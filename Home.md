@@ -33,3 +33,25 @@
 ### Visão Geral dos Atributos (detalhada no catálogo)
 ![image](https://github.com/jcbertucci/datawarehouse-datasets/assets/151897238/be7ef0cb-66d2-46c7-bf43-d4caf815a514)
 
+### Tabelas Dimensão:
+
+DimCliente: Contém informações sobre os clientes.
+
+CustomerID
+idade
+sexo
+DimAssinatura: Contém informações sobre as assinaturas.
+
+assinatura
+duracao_contrato
+Tabela Fato (FatoCancelamento): Contém as medidas e referências às dimensões.
+
+CustomerID
+tempo_como_cliente
+frequencia_uso
+ligacoes_callcenter
+dias_atraso
+total_gasto
+meses_ultima_interacao
+cancelou
+
