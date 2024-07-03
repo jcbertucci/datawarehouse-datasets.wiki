@@ -19,5 +19,4 @@
 
 
 #### Modelagem, Catálogo e Relacionamentos.
-[Modelagem](https://github.com/jcbertucci/datawarehouse-datasets/wiki/Modelagem-e-Relacionamentos.)
-
+[[Modelagem](https://github.com/jcbertucci/datawarehouse-datasets/wiki/Modelagem,-Cat%C3%A1logo-e-Relacionamentos.)
