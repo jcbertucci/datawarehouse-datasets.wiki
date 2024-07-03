@@ -134,3 +134,5 @@ df_combined_spark = spark.sql(query)
 # Exibir as primeiras linhas do DataFrame resultante
 df_combined_spark.show()
 ```
+
+<iframe width="560" height="315" src="https://youtu.be/774v5A6l0Hs" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
