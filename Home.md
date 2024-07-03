@@ -54,3 +54,12 @@ total_gasto
 meses_ultima_interacao
 cancelou
 
+#Passo 2: Solução do Problema
+
+Utilize bibliotecas Python ou SQL para responder às perguntas do objetivo.
+Documente os resultados e discuta como eles solucionam o problema.
+Exemplo de Análise:
+
+Análise descritiva para entender a distribuição das variáveis (idade, sexo, tempo como cliente, etc.).
+Análise de correlação para identificar relações entre variáveis.
+Construção de um modelo preditivo (e.g., regressão logística) para prever o cancelamento.#
