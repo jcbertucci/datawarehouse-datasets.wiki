@@ -34,7 +34,7 @@
 ### Visão Macro das Tabelas(detalhada no catálogo)
 ![image](https://github.com/jcbertucci/datawarehouse-datasets/assets/151897238/be7ef0cb-66d2-46c7-bf43-d4caf815a514)
 
-### ## Tabela Fato (FatoCancelamento)
+## Tabela Fato (FatoCancelamento)
 **Descrição:** Contém as medidas e referências às dimensões, relacionadas aos cancelamentos de clientes.
 
 | Atributo               | Descrição                               |
