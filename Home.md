@@ -1,10 +1,10 @@
 # Análise de Churn de Clientes
 ### 1. Problema: Identificar os fatores que influenciam o cancelamento de assinaturas e prever quais clientes têm maior probabilidade de cancelar suas assinaturas.
 #### Perguntas:
-##### A) Quais características dos clientes estão mais associadas ao cancelamento?
-##### B) Como o comportamento de uso influencia o cancelamento?
-##### C) Qual é a relação entre o tempo como cliente e a probabilidade de cancelamento?
-##### D) Como diferentes tipos de assinatura e durações de contrato afetam o cancelamento?
+#### A) Quais características dos clientes estão mais associadas ao cancelamento?
+#### B) Como o comportamento de uso influencia o cancelamento?
+#### C) Qual é a relação entre o tempo como cliente e a probabilidade de cancelamento?
+#### D) Como diferentes tipos de assinatura e durações de contrato afetam o cancelamento?
 
 ### 2. Base de Dados:
 #### A base de dados definida possui 5 tabelas, (1) Fato e (4) Dimensão e foram todas carregadas no GitHub:
