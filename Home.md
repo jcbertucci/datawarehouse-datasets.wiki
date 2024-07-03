@@ -34,31 +34,51 @@
 ### Visão Macro das Tabelas(detalhada no catálogo)
 ![image](https://github.com/jcbertucci/datawarehouse-datasets/assets/151897238/be7ef0cb-66d2-46c7-bf43-d4caf815a514)
 
-### Tabelas Dimensão:
-
-DimCliente: Contém informações sobre os clientes.
-CustomerID
-idade
-sexo
-
-DimAssinatura: Contém informações sobre as assinaturas.
-assinatura
-duracao_contrato
-
-Tabela Fato (FatoCancelamento): Contém as medidas e referências às dimensões.
-CustomerID
-tempo_como_cliente
-frequencia_uso
-ligacoes_callcenter
-dias_atraso
-total_gasto
-meses_ultima_interacao
-cancelou
-
-#Passo 2: Solução do Problema
-
-Utilize bibliotecas Python ou SQL para responder às perguntas do objetivo.
-Documente os resultados e discuta como eles solucionam o problema.
+### Tabela Fato (FatoCancelamento)
+Descrição: Contém as medidas e referências às dimensões, relacionadas aos cancelamentos de clientes.
+Atributos:
+ClienteID: Identificador único do cliente
+ligacoes_callcenter: Número de ligações ao call center
+Dias de atraso: Número de dias de atraso
+meses_ultima_interacao: Meses desde a última interação
+cancelou: Indicador de cancelamento (Booleano)
+Data Cancelamento: Data do cancelamento
+Motivo Cancelamento: Motivo do cancelamento
+Investimento: Investimento total
+Tabela Dimensão (DimCliente)
+Descrição: Contém informações detalhadas sobre os clientes.
+Atributos:
+ClienteID: Identificador único do cliente
+Idade: Idade do cliente
+sexo: Sexo do cliente
+UF: Unidade Federativa do cliente
+EstadoID: Identificador do estado do cliente
+Assinatura: Tipo de assinatura do cliente
+Tipo Assinatura: Frequência de cobrança da assinatura
+Tipo de Plano: Tipo de plano
+PlanoID: Identificador do plano
+Data Assinatura: Data da assinatura
+tempo_como_assin: Tempo como assinante em meses
+Tabela Dimensão (DimAssinatura)
+Descrição: Contém detalhes sobre as assinaturas dos clientes.
+Atributos:
+AssinID: Identificador único da assinatura
+assinatura: Nome da assinatura
+duracao_contrato: Duração do contrato
+tipo de plano: Tipo de plano
+Mensal: Valor mensal do plano
+Valor Plano: Valor total do plano
+Tabela Dimensão (DimEstados)
+Descrição: Contém informações sobre os estados.
+Atributos:
+EstadoID: Identificador único do estado
+Estados: Nome do estado
+Siglas: Sigla do estado
+Tabela Dimensão (DimDataCallCenter)
+Descrição: Contém informações sobre as ligações ao call center.
+Atributos:
+ClienteID: Identificador único do cliente
+DataLigacao: Data da ligação ao call center
 Exemplo de Análise:
 
 Análise descritiva para entender a distribuição das variáveis (idade, sexo, tempo como cliente, etc.).
