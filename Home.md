@@ -1,4 +1,4 @@
-## Análise de Churn de Clientes
+# Análise de Churn de Clientes
 #### 1. Problema: Identificar os fatores que influenciam o cancelamento de assinaturas e prever quais clientes têm maior probabilidade de cancelar suas assinaturas.
 #### Perguntas:
 ##### A) Quais características dos clientes estão mais associadas ao cancelamento?
