@@ -62,4 +62,6 @@ Exemplo de Análise:
 
 Análise descritiva para entender a distribuição das variáveis (idade, sexo, tempo como cliente, etc.).
 Análise de correlação para identificar relações entre variáveis.
-Construção de um modelo preditivo (e.g., regressão logística) para prever o cancelamento.#
+Construção de um modelo preditivo (e.g., regressão logística) para prever o cancelamento.
+
+#Pipeline feito com Databricks Community, de duas formas: uma, extraindo os arquivos do Github com Spark e outra, Salvando os arquivos diretos no DBFS, nas duas maneiras será demonstrada a criação dessas tabelas em ambiente de nuvem, o tratamento dela, um JOIN em SQL, e uma análise em Python para responder às perguntas.
