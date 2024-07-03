@@ -18,7 +18,7 @@
 ```
 ### 3. Modelagem, Relacionamentos e Catálogo:
 ## Diagrama de Modelagem 
-![image](https://github.com/jcbertucci/datawarehouse-datasets/assets/151897238/5ff4b664-45d3-49bb-8f42-bf56ffaf1dec)
+![video](https://github.com/jcbertucci/datawarehouse-datasets/assets/151897238/5ff4b664-45d3-49bb-8f42-bf56ffaf1dec)
 ## Relações e Cardinalidade
 #### •	DimEstados (1) - (N) DimCliente: Cada estado pode ter múltiplos clientes.
 #### •	DimCliente (1) - (N) DimAssinatura: Cada cliente pode ter múltiplas assinaturas.
@@ -66,7 +66,7 @@ Construção de um modelo preditivo (e.g., regressão logística) para prever o 
 
 #Pipeline feito com Databricks Community, de duas formas: uma, extraindo os arquivos do Github com Spark e outra, Salvando os arquivos diretos no DBFS, nas duas maneiras será demonstrada a criação dessas tabelas em ambiente de nuvem, o tratamento dela, um JOIN em SQL, e uma análise em Python para responder às perguntas.
 Primeira forma: .spark
-![image](https://github.com/jcbertucci/datawarehouse-datasets/assets/151897238/a27d194d-a6db-4617-899e-fb4ce89f2682)
+![video](https://github.com/jcbertucci/datawarehouse-datasets/issues/1#issue-2387444607)
 ```
 import requests
 import pandas as pd
