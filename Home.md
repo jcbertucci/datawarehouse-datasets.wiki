@@ -136,7 +136,8 @@ df_combined_spark.show()
 ```
 
 ## Veja o vídeo abaixo
+https://github.com/jcbertucci/datawarehouse-datasets/issues/1#issue-2387444607
+## Veja o vídeo abaixo
 
-```
-<iframe width="560" height="315" src="https://www.youtube.com/watch?v=774v5A6l0Hs" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-```
+<iframe width="560" height="315" src="https://github.com/jcbertucci/datawarehouse-datasets/issues/1#issue-2387444607" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
