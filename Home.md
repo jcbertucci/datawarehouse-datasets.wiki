@@ -31,7 +31,7 @@
 ### Visão Macro das Tabelas(detalhada no catálogo)
 ![image](https://github.com/jcbertucci/datawarehouse-datasets/assets/151897238/be7ef0cb-66d2-46c7-bf43-d4caf815a514)
 
-### Tabela Fato (FatoCancelamento)
+#### Tabela Fato (FatoCancelamento)
 **Descrição:** Contém as medidas e referências às dimensões, relacionadas aos cancelamentos de clientes.
 
 | Atributo               | Descrição                               |
@@ -45,7 +45,7 @@
 | Motivo Cancelamento    | Motivo do cancelamento                  |
 | Investimento           | Investimento total                      |
 
-## Tabela Dimensão (DimCliente)
+### Tabela Dimensão (DimCliente)
 **Descrição:** Contém informações detalhadas sobre os clientes.
 
 | Atributo           | Descrição                                         |
@@ -62,7 +62,7 @@
 | Data Assinatura    | Data da assinatura                                |
 | tempo_como_assin   | Tempo como assinante em meses                     |
 
-## Tabela Dimensão (DimAssinatura)
+### Tabela Dimensão (DimAssinatura)
 **Descrição:** Contém detalhes sobre as assinaturas dos clientes.
 
 | Atributo           | Descrição                       |
@@ -74,7 +74,7 @@
 | Mensal             | Valor mensal do plano           |
 | Valor Plano        | Valor total do plano            |
 
-## Tabela Dimensão (DimEstados)
+### Tabela Dimensão (DimEstados)
 **Descrição:** Contém informações sobre os estados.
 
 | Atributo           | Descrição               |
@@ -83,7 +83,7 @@
 | Estados            | Nome do estado          |
 | Siglas             | Sigla do estado         |
 
-## Tabela Dimensão (DimDataCallCenter)
+### Tabela Dimensão (DimDataCallCenter)
 **Descrição:** Contém informações sobre as ligações ao call center.
 
 | Atributo           | Descrição                         |
