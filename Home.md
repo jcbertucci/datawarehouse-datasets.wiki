@@ -68,6 +68,28 @@ Construção de um modelo preditivo (e.g., regressão logística) para prever o 
 Primeira forma: .spark
 ![image](https://github.com/jcbertucci/datawarehouse-datasets/assets/151897238/a27d194d-a6db-4617-899e-fb4ce89f2682)
 ```
+import requests
+import pandas as pd
+from io import BytesIO
+from pyspark.sql import SparkSession
+
+# Função para baixar arquivos XLSX do GitHub
+def baixar_arquivo_github(url):
+    response = requests.get(url)
+    if response.status_code == 200:
+        data = BytesIO(response.content)
+        df = pd.read_excel(data, engine='openpyxl')
+        return df
+    else:
+        print("Erro ao baixar o arquivo: ", response.status_code)
+        return None
+
+# Inicializar sessão do Spark
+spark = SparkSession.builder.appName("DataWarehouseProject").getOrCreate()
+
+# URLs dos arquivos XLSX no GitHub
+url_dimcliente = 'https://raw.githubusercontent.com/jcbertucci/datawarehouse-datasets/main/DimCliente.xlsx'
+url_dimassinatura = 'https://raw.githubusercontent.com/jcbertucci/datawarehouse-datasets/main/DimAssinatura.xlsx'
 url_dimdatacallcenter = 'https://raw.githubusercontent.com/jcbertucci/datawarehouse-datasets/main/DimDataCallCenter.xlsx'
 url_dimestados = 'https://raw.githubusercontent.com/jcbertucci/datawarehouse-datasets/main/DimEstados.xlsx'
 url_fatocancelamento = 'https://raw.githubusercontent.com/jcbertucci/datawarehouse-datasets/main/Fato_Cancelamento.xlsx'
@@ -89,4 +111,26 @@ for name, df in dataframes.items():
         spark_df.createOrReplaceTempView(name)
     else:
         print(f"Erro ao carregar a tabela {name}")
+
+# Exibir as tabelas carregadas
+spark.sql("SHOW TABLES").show()
+query = """
+    SELECT 
+        f.*,
+        c.Idade, c.sexo, c.Assinatura, c.TipoAssinatura, c.AssinID, c.DataAssinatura, c.tempo_como_assin,
+        a.duracao_contrato, a.TipoPlano, a.Mensal, a.ValorPlano,
+        e.Estados, e.UF,
+        d.DataLigacao
+    FROM FatoCancelamento f
+    LEFT JOIN DimCliente c ON f.ClienteID = c.ClienteID
+    LEFT JOIN DimAssinatura a ON c.AssinID = a.AssinID
+    LEFT JOIN DimEstados e ON c.EstadoID = e.EstadoID
+    LEFT JOIN DimDataCallCenter d ON f.ClienteID = d.ClienteID
+"""
+
+# Executar a consulta SQL
+df_combined_spark = spark.sql(query)
+
+# Exibir as primeiras linhas do DataFrame resultante
+df_combined_spark.show()
 ```
