@@ -1,4 +1,3 @@
-# MVP_Sprint2 - Disciplina: Engenharia de Dados _JOSÉ BERTUCCI
 ## Análise de Churn de Clientes
 #### 1. Problema: Identificar os fatores que influenciam o cancelamento de assinaturas e prever quais clientes têm maior probabilidade de cancelar suas assinaturas.
 #### Perguntas:
