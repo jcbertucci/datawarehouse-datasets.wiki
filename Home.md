@@ -17,11 +17,10 @@
  https://raw.githubusercontent.com/jcbertucci/datawarehouse-datasets/main/Fato_Cancelamento.xlsx
 ```
 ### 3. Modelagem, Relacionamentos e Catálogo:
-[Modelagem](https://github.com/jcbertucci/datawarehouse-datasets/wiki/Modelagem,-Cat%C3%A1logo-e-Relacionamentos.)
-## Diagrama de Modelagem 
+### Diagrama de Modelagem 
 ![image](https://github.com/jcbertucci/datawarehouse-datasets/assets/151897238/5ff4b664-45d3-49bb-8f42-bf56ffaf1dec)
-## Relações e Cardinalidade
-### Relacionamento entre Tabelas
+#### Relações e Cardinalidade
+#### Relacionamento entre Tabelas
 #### •	DimEstados (1) - (N) DimCliente: Cada estado pode ter múltiplos clientes.
 #### •	DimCliente (1) - (N) DimAssinatura: Cada cliente pode ter múltiplas assinaturas.
 #### •	DimCliente (1) - (N) DimDataCallCenter: Cada cliente pode fazer múltiplas ligações ao call center.
