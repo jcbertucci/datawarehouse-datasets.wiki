@@ -17,21 +17,6 @@
 ```
 ### 3. Modelagem, Relacionamentos e Catálogo:
 ## Diagrama de Modelagem 
-DimEstados
-    |
-    | 1:N
-    |
-DimCliente
-  /     |     \
- /      |      \
-/       |       \
-1:N    1:N     1:N
-DimAssinatura  FatoCancelamento
-                  |
-                  | N:1
-                  |
-           DimDataCallCenter
-
 ![image](https://github.com/jcbertucci/datawarehouse-datasets/assets/151897238/77fe2b8a-a73b-40df-bc87-702720fe5a54)
 
 ## Relações e Cardinalidade
