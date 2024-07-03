@@ -8,7 +8,7 @@
 #### Como diferentes tipos de assinatura e durações de contrato afetam o cancelamento?
 
 ### 2. Base de Dados:
-#### A base de dados definida possui 5 tabelas Fato e Dimensão e foram todas carregadas no GitHub:
+#### A base de dados definida possui 5 tabelas, (1) Fato e (4) Dimensão e foram todas carregadas no GitHub:
 
 ```https://raw.githubusercontent.com/jcbertucci/datawarehouse-datasets/main/DimCliente.xlsx
  https://raw.githubusercontent.com/jcbertucci/datawarehouse-datasets/main/DimAssinatura.xlsx
