@@ -91,7 +91,7 @@
 | ClienteID          | Identificador único do cliente    |
 | DataLigacao        | Data da ligação ao call center    |
 
-[CATALOGO] (https://github.com/jcbertucci/datawarehouse-datasets/wiki/C%C3%B3digo-que-cria-os-cat%C3%A1logos.)           
+[Catalogo](https://github.com/jcbertucci/datawarehouse-datasets/wiki/C%C3%B3digo-que-cria-os-cat%C3%A1logos.)           
 Exemplo de Análise:
 
 Análise descritiva para entender a distribuição das variáveis (idade, sexo, tempo como cliente, etc.).
