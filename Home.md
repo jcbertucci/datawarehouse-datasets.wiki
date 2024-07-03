@@ -65,3 +65,28 @@ Análise de correlação para identificar relações entre variáveis.
 Construção de um modelo preditivo (e.g., regressão logística) para prever o cancelamento.
 
 #Pipeline feito com Databricks Community, de duas formas: uma, extraindo os arquivos do Github com Spark e outra, Salvando os arquivos diretos no DBFS, nas duas maneiras será demonstrada a criação dessas tabelas em ambiente de nuvem, o tratamento dela, um JOIN em SQL, e uma análise em Python para responder às perguntas.
+Primeira forma: .spark
+![image](https://github.com/jcbertucci/datawarehouse-datasets/assets/151897238/a27d194d-a6db-4617-899e-fb4ce89f2682)
+```
+url_dimdatacallcenter = 'https://raw.githubusercontent.com/jcbertucci/datawarehouse-datasets/main/DimDataCallCenter.xlsx'
+url_dimestados = 'https://raw.githubusercontent.com/jcbertucci/datawarehouse-datasets/main/DimEstados.xlsx'
+url_fatocancelamento = 'https://raw.githubusercontent.com/jcbertucci/datawarehouse-datasets/main/Fato_Cancelamento.xlsx'
+
+# Baixar e carregar os arquivos XLSX
+dataframes = {
+    "DimCliente": baixar_arquivo_github(url_dimcliente),
+    "DimAssinatura": baixar_arquivo_github(url_dimassinatura),
+    "DimDataCallCenter": baixar_arquivo_github(url_dimdatacallcenter),
+    "DimEstados": baixar_arquivo_github(url_dimestados),
+    "FatoCancelamento": baixar_arquivo_github(url_fatocancelamento)
+}
+
+# Converter para Spark DataFrame e criar views temporárias
+for name, df in dataframes.items():
+    if df is not None:
+        df.columns = df.columns.str.strip()  # Remover espaços extras dos nomes das colunas
+        spark_df = spark.createDataFrame(df)
+        spark_df.createOrReplaceTempView(name)
+    else:
+        print(f"Erro ao carregar a tabela {name}")
+```
