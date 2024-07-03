@@ -36,16 +36,15 @@
 ### Tabelas Dimensão:
 
 DimCliente: Contém informações sobre os clientes.
-
 CustomerID
 idade
 sexo
-DimAssinatura: Contém informações sobre as assinaturas.
 
+DimAssinatura: Contém informações sobre as assinaturas.
 assinatura
 duracao_contrato
-Tabela Fato (FatoCancelamento): Contém as medidas e referências às dimensões.
 
+Tabela Fato (FatoCancelamento): Contém as medidas e referências às dimensões.
 CustomerID
 tempo_como_cliente
 frequencia_uso
