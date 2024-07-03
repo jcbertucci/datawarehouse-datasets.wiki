@@ -18,6 +18,7 @@
 ```
 ### 3. Modelagem, Relacionamentos e Catálogo:
 ## Diagrama de Modelagem 
+![image](https://github.com/jcbertucci/datawarehouse-datasets/assets/151897238/77fe2b8a-a73b-40df-bc87-702720fe5a54)
 
 ## Relações e Cardinalidade
 #### •	DimEstados (1) - (N) DimCliente: Cada estado pode ter múltiplos clientes.
