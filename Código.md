@@ -1,4 +1,5 @@
-# Explicação Detalhada:>>>>(código completo sem cortes)
+# Explicação Detalhada: 
+[código completo sem cortes](https://github.com/jcbertucci/datawarehouse-datasets/wiki/C%C3%B3digo-Completo)
 ## 1. Importações Necessárias:
 ### * Importação das bibliotecas necessárias para realizar a coleta e manipulação de dados.
 ```
