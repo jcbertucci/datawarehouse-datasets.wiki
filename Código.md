@@ -61,8 +61,37 @@ spark.sql("SHOW TABLES").show()
 ```
 ## Análise:
 ### 5a. Qualidade de Dados
-```for table_name in ["DimCliente", "DimEstado", "DimAssinatura", "DimDataCallCenter", "FatoCancelamento"]:
+```# Passo 5: Análise
+# 5a. Qualidade de Dados
+# Analisar a qualidade dos dados
+for table_name in ["DimCliente", "DimEstado", "DimAssinatura", "DimDataCallCenter", "FatoCancelamento"]:
     df = spark.sql(f"SELECT * FROM {table_name}")
     print(f"Análise de qualidade de dados para a tabela {table_name}:")
+
+    # Estatísticas descritivas
+    print("Estatísticas descritivas:")
     df.describe().show()
+
+    # Verificar valores nulos
+    print("Valores nulos por coluna:")
+    for col in df.columns:
+        null_count = df.filter(df[col].isNull()).count()
+        if null_count > 0:
+            print(f"{col}: {null_count} valores nulos")
+        else:
+            print(f"{col}: sem valores nulos")
+
+    # Verificar duplicatas
+    print("Número de registros duplicados:")
+    duplicate_count = df.count() - df.dropDuplicates().count()
+    print(f"{duplicate_count} registros duplicados")
+
+    # Análise de dados categóricos
+    print("Distribuição de valores categóricos:")
+    for col in df.columns:
+        if df.schema[col].dataType == StringType():
+            df.groupBy(col).count().show(truncate=False)
+
+    print("\n" + "-"*50 + "\n")
+
 ```
