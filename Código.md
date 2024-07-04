@@ -37,7 +37,10 @@ dataframes = {
     "FatoCancelamento": baixar_arquivo_github(url_fatocancelamento)
 }
 ```
-## Carga: 
+## 3.Modelagem
+### A modelagem 
+##### (Inclui a definição do esquema e o catálogo de dados, não mostrado aqui para brevidade)
+Carga: 
 ### Iniciar sessão Spark, converter para Spark DataFrame e Criar Views Temporárias:
 ```
 spark = SparkSession.builder.appName("DataWarehouseProject").getOrCreate()
@@ -55,4 +58,11 @@ for name, df in dataframes.items():
 #### >_Em seguida, é criada uma view temporária para cada DataFrame do Spark, permitindo consultas SQL sobre essas views._
 ```
 spark.sql("SHOW TABLES").show()
+```
+## Análise:
+### 5a. Qualidade de Dados
+```for table_name in ["DimCliente", "DimEstado", "DimAssinatura", "DimDataCallCenter", "FatoCancelamento"]:
+    df = spark.sql(f"SELECT * FROM {table_name}")
+    print(f"Análise de qualidade de dados para a tabela {table_name}:")
+    df.describe().show()
 ```
