@@ -1,4 +1,3 @@
-### 3. Modelagem, Relacionamentos e Catálogo:
 ## Diagrama de Modelagem 
 ![image](https://github.com/jcbertucci/datawarehouse-datasets/assets/151897238/77fe2b8a-a73b-40df-bc87-702720fe5a54)
 
@@ -7,8 +6,7 @@
 #### •	DimCliente (1) - (N) DimAssinatura: Cada cliente pode ter múltiplas assinaturas.
 #### •	DimCliente (1) - (N) DimDataCallCenter: Cada cliente pode fazer múltiplas ligações ao call center.
 #### •	DimCliente (1) - (N) FatoCancelamento: Cada cliente pode ter múltiplos cancelamentos.
-#### •	DimAssinatura (1) - (N) FatoCancelamento: Cada assinatura pode ter múltiplos cancelamentos.
- 
+
 
 ## Catálogo de Dados
 ### Visão Macro das Tabelas(detalhada no catálogo)
@@ -76,4 +74,4 @@
 | ClienteID          | Identificador único do cliente    |
 | DataLigacao        | Data da ligação ao call center    |
 
-[Catalogo](https://github.com/jcbertucci/datawarehouse-datasets/wiki/C%C3%B3digo-que-cria-os-cat%C3%A1logos.)    
+
