@@ -1,7 +1,7 @@
 # Explicação Detalhada: 
 [código completo sem cortes](https://github.com/jcbertucci/datawarehouse-datasets/wiki/C%C3%B3digo-Completo)
 ## 1. Importações Necessárias:
-### * Importação das bibliotecas necessárias para realizar a coleta e manipulação de dados.
+### * Importação das bibliotecas necessárias para projeto.
 ```
 !pip install openpyxl
 import requests
@@ -9,6 +9,8 @@ import pandas as pd
 from io import BytesIO
 from pyspark.sql import SparkSession
 from pyspark.sql.functions import col
+import plotly.express as px
+
 ```
 ## 2. Coleta
 ### * Este bloco baixa e carrega os arquivos XLSX dos URLs fornecidos no GitHub com a função "baixar_arquivo_github" e armazena os DataFrames resultantes em "dataframes".
