@@ -24,26 +24,25 @@
 | meses_ultima_interacao | Meses desde a última interação          |
 | cancelou               | Indicador de cancelamento (Booleano)    |
 | Data Cancelamento      | Data do cancelamento                    |
-| Motivo Cancelamento    | Motivo do cancelamento                  |
 | Investimento           | Investimento total                      |
-
+| Motivo Cancelamento    | Motivo do cancelamento                  |
 ### Tabela Dimensão (DimCliente)
 **Descrição:** Contém informações detalhadas sobre os clientes.
 
 | Atributo           | Descrição                                         |
 |--------------------|---------------------------------------------------|
 | ClienteID          | Identificador único do cliente                    |
+| AssinID            | Identificador do plano                            |
 | Idade              | Idade do cliente                                  |
 | sexo               | Sexo do cliente                                   |
-| UF                 | Unidade Federativa do cliente                     |
 | EstadoID           | Identificador do estado do cliente                |
 | Assinatura         | Tipo de assinatura do cliente                     |
 | Tipo Assinatura    | Frequência de cobrança da assinatura              |
 | Tipo de Plano      | Tipo de plano                                     |
-| PlanoID            | Identificador do plano                            |
 | Data Assinatura    | Data da assinatura                                |
 | tempo_como_assin   | Tempo como assinante em meses                     |
-
+| CPF                | Identificador de CPF por cliente                  |
+| Nome               | Nome do Cliente                                   |
 ### Tabela Dimensão (DimAssinatura)
 **Descrição:** Contém detalhes sobre as assinaturas dos clientes.
 
