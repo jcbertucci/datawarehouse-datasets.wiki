@@ -42,6 +42,11 @@ dataframes = {
     "FatoCancelamento": baixar_arquivo_github(url_fatocancelamento)
 }
 ```
+## 3.Joi
+### No tratamento fiz o join entre as tabelas Dimensão e Fato, conforme modelagem definida.
+```
+
+```
 ## 3.Modelagem
 ### A modelagem 
 ##### (Inclui a definição do esquema e o catálogo de dados, não mostrado aqui para brevidade)
