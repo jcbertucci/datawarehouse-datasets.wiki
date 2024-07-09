@@ -1,5 +1,5 @@
 ## Diagrama de Modelagem 
-![image](https://github.com/jcbertucci/datawarehouse-datasets/assets/151897238/77fe2b8a-a73b-40df-bc87-702720fe5a54)
+![image](https://github.com/jcbertucci/datawarehouse-datasets/assets/151897238/855d671d-b947-4f78-8c33-7490241d2916)
 
 ## Relações e Cardinalidade
 #### •	DimEstados (1) - (N) DimCliente: Cada estado pode ter múltiplos clientes.
@@ -7,10 +7,9 @@
 #### •	DimCliente (1) - (N) DimDataCallCenter: Cada cliente pode fazer múltiplas ligações ao call center.
 #### •	DimCliente (1) - (N) FatoCancelamento: Cada cliente pode ter múltiplos cancelamentos.
 
-
 ## Catálogo de Dados
 ### Visão Macro das Tabelas(detalhada no catálogo)
-![image](https://github.com/jcbertucci/datawarehouse-datasets/assets/151897238/be7ef0cb-66d2-46c7-bf43-d4caf815a514)
+![image](https://github.com/jcbertucci/datawarehouse-datasets/assets/151897238/20efda5c-3816-46db-b78b-0156f6df97a4)
 [Catalogo](https://github.com/jcbertucci/datawarehouse-datasets/blob/main/Cat%C3%A1logo%20Churn.xlsx)
 <br>
 [Cod_catalogo](https://github.com/jcbertucci/datawarehouse-datasets/wiki/C%C3%B3digo-que-cria-os-cat%C3%A1logos.)
