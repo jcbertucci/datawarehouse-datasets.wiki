@@ -1,6 +1,6 @@
 # Explicação Detalhada: 
 [código completo sem cortes](https://github.com/jcbertucci/datawarehouse-datasets/wiki/C%C3%B3digo-Completo)
-## 1. Importações Necessárias:
+## 1. Tratamento de ambiente e Importações Necessárias:
 ### * Importação das bibliotecas necessárias para projeto.
 ```
 !pip install openpyxl
@@ -48,6 +48,7 @@ dataframes = {
 
 ```
 ## 3.Modelagem
+[Modelagem](https://github.com/jcbertucci/datawarehouse-datasets/wiki/Modelagem;-Relacionamentos-e-Cat%C3%A1logo.)
 ### A modelagem 
 ##### (Inclui a definição do esquema e o catálogo de dados, não mostrado aqui para brevidade)
 Carga: 
