@@ -9,7 +9,7 @@
 
 ## Catálogo de Dados
 ### Visão Macro das Tabelas(detalhada no catálogo)
-![image](https://github.com/jcbertucci/datawarehouse-datasets/assets/151897238/20efda5c-3816-46db-b78b-0156f6df97a4)
+![image](https://github.com/jcbertucci/datawarehouse-datasets/assets/151897238/44ff50aa-9471-47cf-a395-8fd2e8c2e8ac)
 [Catalogo](https://github.com/jcbertucci/datawarehouse-datasets/blob/main/Cat%C3%A1logo%20Churn.xlsx)
 <br>
 [Cod_catalogo](https://github.com/jcbertucci/datawarehouse-datasets/wiki/C%C3%B3digo-que-cria-os-cat%C3%A1logos.)
