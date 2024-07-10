@@ -1,8 +1,27 @@
-```
+```!pip install openpyxl
+!pip install -U kaleido
+!pip install plotly
+!pip install git+https://github.com/plotly/Kaleido.git
+
+import os
 import requests
 import pandas as pd
 from io import BytesIO
 from pyspark.sql import SparkSession
+from pyspark.sql.functions import col
+import plotly.express as px
+from plotly.graph_objects import Figure
+from kaleido.scopes.plotly import PlotlyScope
+from pyspark.sql.types import StringType
+from pyspark.sql.functions import count, when, isnull
+
+# Verificar e criar diretório /mnt/data/ se necessário
+path = "/mnt/data/"
+if not os.path.exists(path):
+    os.makedirs(path)
+    print(f"Criando diretório {path}")
+else:
+    print(f"O diretório {path} já existe.")
 
 # Função para baixar arquivos XLSX do GitHub
 def baixar_arquivo_github(url):
@@ -35,9 +54,6 @@ dataframes = {
 # Inicializar sessão do Spark
 spark = SparkSession.builder.appName("DataWarehouseProject").getOrCreate()
 
-# Passo 3: Modelagem
-# (Inclui a definição do esquema e o catálogo de dados, não mostrado aqui para brevidade)
-
 # Passo 4: Carga
 # Converter para Spark DataFrame e criar views temporárias
 for name, df in dataframes.items():
@@ -45,42 +61,112 @@ for name, df in dataframes.items():
         df.columns = df.columns.str.strip()  # Remover espaços extras dos nomes das colunas
         spark_df = spark.createDataFrame(df)
         spark_df.createOrReplaceTempView(name)
+        print(f"Esquema da tabela {name}:")
+        spark_df.printSchema()  # Imprimir o esquema da tabela
     else:
         print(f"Erro ao carregar a tabela {name}")
 
 # Exibir as tabelas carregadas
 spark.sql("SHOW TABLES").show()
 
-# Passo 5: Análise
-# 5a. Qualidade de Dados
-# Analisar a qualidade dos dados
-for table_name in ["DimCliente", "DimEstado", "DimAssinatura", "DimDataCallCenter", "FatoCancelamento"]:
+# Inferir chaves primárias e estrangeiras
+def inferir_chaves(tabelas):
+    chaves_primarias = {}
+    chaves_estrangeiras = {}
+
+    for tabela in tabelas:
+        df = spark.table(tabela)
+        # Inferir chave primária
+        primary_keys = [col for col in df.columns if col.lower().endswith('id') and 'clienteid' in col.lower()]
+        if len(primary_keys) == 1:
+            chaves_primarias[tabela] = primary_keys[0]
+
+        # Inferir chaves estrangeiras
+        foreign_keys = [col for col in df.columns if col.lower().endswith('id') and col not in primary_keys]
+        if foreign_keys:
+            chaves_estrangeiras[tabela] = foreign_keys
+
+    return chaves_primarias, chaves_estrangeiras
+
+# Listar as tabelas carregadas
+tabelas_carregadas = [row.tableName for row in spark.sql("SHOW TABLES").collect()]
+chaves_primarias, chaves_estrangeiras = inferir_chaves(tabelas_carregadas)
+
+print("Chaves Primárias:", chaves_primarias)
+print("Chaves Estrangeiras:", chaves_estrangeiras)
+
+for table_name in ["DimCliente", "DimEstados", "DimAssinatura", "DimDataCallCenter", "FatoCancelamento"]:
     df = spark.sql(f"SELECT * FROM {table_name}")
     print(f"Análise de qualidade de dados para a tabela {table_name}:")
+
+    # Estatísticas descritivas
+    print("Estatísticas descritivas:")
     df.describe().show()
 
-# 5b. Solução do Problema
-# Responder às perguntas elencadas
-# Questão 1: Quais características dos clientes estão mais associadas ao churn?
-df_combined_spark = spark.sql("""
+    # Verificar valores nulos
+    print("Valores nulos por coluna:")
+    for col in df.columns:
+        null_count = df.filter(df[col].isNull()).count()
+        if null_count > 0:
+            print(f"{col}: {null_count} valores nulos")
+        else:
+            print(f"{col}: sem valores nulos")
+
+    # Verificar duplicatas
+    print("Número de registros duplicados:")
+    duplicate_count = df.count() - df.dropDuplicates().count()
+    print(f"{duplicate_count} registros duplicados")
+
+    # Análise de dados categóricos
+    print("Distribuição de valores categóricos:")
+    for col in df.columns:
+        if df.schema[col].dataType == StringType():
+            df.groupBy(col).count().show(truncate=False)
+
+    print("\n" + "-"*50 + "\n")
+# Carregar os dados da tabela combinada para análise em pandas
+df_combined = spark.sql("""
     SELECT 
-        f.*,
-        c.Idade, c.sexo, c.UF, c.Assinatura, c.`Tipo Assinatura`, c.`Tipo de Plano`, c.AssinID, c.`Data Assinatura`, c.tempo_como_assin,
-        a.assinatura AS assinatura_nome, a.duracao_contrato, a.`tipo de plano` AS plano_tipo, a.`Mensal`, a.`Valor Plano` AS ValorPlano,
-        e.Estados, e.Siglas,
+        f.ClienteID, f.ligacoes_callcenter, f.Dias_de_atraso, f.meses_ultima_interacao, f.cancelou, f.DataCancelamento,
+        f.`Motivo Cancelamento` AS MotivoCancelamento, f.Investimento,
+        c.Idade, c.sexo, c.Assinatura, c.TipoAssinatura, c.TipoPlano, c.DataAssinatura, c.tempo_como_assin,
+        a.assinatura AS assinatura_nome, a.duracao_contrato, a.TipoPlano AS plano_tipo, a.Mensal, a.ValorPlano,
+        e.Estados, e.UF,
         d.DataLigacao
     FROM FatoCancelamento f
     LEFT JOIN DimCliente c ON f.ClienteID = c.ClienteID
     LEFT JOIN DimAssinatura a ON c.AssinID = a.AssinID
-    LEFT JOIN DimEstado e ON c.EstadoID = e.EstadoID
+    LEFT JOIN DimEstados e ON c.EstadoID = e.EstadoID
     LEFT JOIN DimDataCallCenter d ON f.ClienteID = d.ClienteID
 """)
 
-# Converta o DataFrame do Spark para Pandas
-df_combined_pandas = df_combined_spark.toPandas()
+# Salvar os dados combinados em um destino final
+df_combined.write.mode("overwrite").parquet("/mnt/data/final_combined_data.parquet")
 
-# Importação de biblioteca para visualização
-import plotly.express as px
+# Convertendo para pandas DataFrame para análise
+df_combined = df_combined.toPandas()
+display(df_combined['cancelou'].value_counts(normalize='true'))
+print("\n" + "-"*50 + "\n")
+
+# Amostrar os dados para evitar exceder o limite de tamanho
+df_sample = df_combined.sample(n=1000, random_state=1)  # Ajuste o número conforme necessário
+
+# Inicializar PlotlyScope
+scope = PlotlyScope(
+    plotlyjs="https://cdn.plot.ly/plotly-latest.min.js",
+)
+
+# Gerar histogramas para cada coluna e salvar usando PlotlyScope
+for coluna in df_sample.columns:
+    if coluna != 'cancelou':  # Evitar gerar histograma para a própria coluna 'cancelou'
+        grafico = px.histogram(df_sample, x=coluna, color='cancelou', title=f'Histograma de {coluna} por Churn')
+        fig = Figure(data=grafico.data, layout=grafico.layout)
+        with open(f"/mnt/data/histogram_{coluna}.png", "wb") as f:
+            f.write(scope.transform(fig, format="png"))
+        grafico.show()
+
+print("Análise e gráficos salvos com sucesso.")
+
 
 # Questão 1: Quais características dos clientes estão mais associadas ao churn?
 atributos = ["Idade", "sexo", "tempo_como_assin", "ligacoes_callcenter", "Dias_de_atraso", "TipoAssinatura", "Investimento"]
