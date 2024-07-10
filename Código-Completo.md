@@ -1,4 +1,5 @@
-```!pip install openpyxl
+```
+!pip install openpyxl
 !pip install -U kaleido
 !pip install plotly
 !pip install git+https://github.com/plotly/Kaleido.git
@@ -41,7 +42,7 @@ url_dimassinatura = 'https://raw.githubusercontent.com/jcbertucci/datawarehouse-
 url_datacallcenter = 'https://raw.githubusercontent.com/jcbertucci/datawarehouse-datasets/main/DimDataCallCenter.xlsx'
 url_fatocancelamento = 'https://raw.githubusercontent.com/jcbertucci/datawarehouse-datasets/main/Fato_Cancelamento.xlsx'
 
-# Passo 2: Coleta
+# Coleta
 # Baixar e carregar os arquivos XLSX
 dataframes = {
     "DimCliente": baixar_arquivo_github(url_dimcliente),
@@ -54,7 +55,7 @@ dataframes = {
 # Inicializar sessão do Spark
 spark = SparkSession.builder.appName("DataWarehouseProject").getOrCreate()
 
-# Passo 4: Carga
+# Carga 1
 # Converter para Spark DataFrame e criar views temporárias
 for name, df in dataframes.items():
     if df is not None:
@@ -68,7 +69,7 @@ for name, df in dataframes.items():
 
 # Exibir as tabelas carregadas
 spark.sql("SHOW TABLES").show()
-
+#verificar necessidade de tratamento
 # Inferir chaves primárias e estrangeiras
 def inferir_chaves(tabelas):
     chaves_primarias = {}
@@ -124,6 +125,7 @@ for table_name in ["DimCliente", "DimEstados", "DimAssinatura", "DimDataCallCent
             df.groupBy(col).count().show(truncate=False)
 
     print("\n" + "-"*50 + "\n")
+
 # Carregar os dados da tabela combinada para análise em pandas
 df_combined = spark.sql("""
     SELECT 
@@ -140,13 +142,28 @@ df_combined = spark.sql("""
     LEFT JOIN DimDataCallCenter d ON f.ClienteID = d.ClienteID
 """)
 
+#Carga final
 # Salvar os dados combinados em um destino final
 df_combined.write.mode("overwrite").parquet("/mnt/data/final_combined_data.parquet")
 
 # Convertendo para pandas DataFrame para análise
+#df_combined = df_combined.toPandas()
+
+# Exibição da distribuição geral de cancelamento
+print("Distribuição geral de cancelamento:")
 df_combined = df_combined.toPandas()
 display(df_combined['cancelou'].value_counts(normalize='true'))
 print("\n" + "-"*50 + "\n")
+df_combined = df_combined[df_combined['duracao_contrato']!= "Monthly"]
+df_combined = df_combined[df_combined['Mensal']< 120]
+df_combined = df_combined[df_combined['Investimento']< 1000]
+df_combined = df_combined[df_combined['ligacoes_callcenter']< 5]
+df_combined = df_combined[df_combined['Dias_de_atraso']<= 20]
+df_combined = df_combined[df_combined['Idade']<= 50]
+df_combined = df_combined[df_combined['meses_ultima_interacao']<= 15]
+print("Distribuição de cancelamento após aplicar medidas:")
+display(df_combined['cancelou'].value_counts(normalize='true'))
+
 
 # Amostrar os dados para evitar exceder o limite de tamanho
 df_sample = df_combined.sample(n=1000, random_state=1)  # Ajuste o número conforme necessário
@@ -167,30 +184,4 @@ for coluna in df_sample.columns:
 
 print("Análise e gráficos salvos com sucesso.")
 
-
-# Questão 1: Quais características dos clientes estão mais associadas ao churn?
-atributos = ["Idade", "sexo", "tempo_como_assin", "ligacoes_callcenter", "Dias_de_atraso", "TipoAssinatura", "Investimento"]
-for atributo in atributos:
-    grafico = px.histogram(df_combined_pandas, x=atributo, color='cancelou', title=f'Histograma de {atributo} por Churn')
-    grafico.show()
-
-# Questão 2: Análise temporal de ligações ao call center por cliente e relação com churn
-df_combined_pandas['cancelou'] = df_combined_pandas['cancelou'].astype(str)  # Converter a coluna 'cancelou' para string
-temporal_analysis = df_combined_pandas.groupby(['ClienteID', 'DataLigacao', 'cancelou']).size().reset_index(name='counts')
-temporal_grafico = px.line(temporal_analysis, x='DataLigacao', y='counts', color='cancelou', title='Análise Temporal de Ligações ao Call Center por Cliente e Churn')
-temporal_grafico.show()
-
-# Questão 3: Análise de churn por estado
-churn_by_state = df_combined_pandas.groupby('Estados')['cancelou'].value_counts(normalize=True).unstack().fillna(0)
-churn_by_state.plot(kind='bar', stacked=True, title='Análise de Churn por Estado')
-
-# Questão 4: Como o comportamento de compra influencia o churn?
-purchase_behavior_analysis = df_combined_pandas.groupby('TipoAssinatura')['cancelou'].value_counts(normalize=True).unstack().fillna(0)
-purchase_behavior_analysis.plot(kind='bar', stacked=True, title='Análise de Comportamento de Compra e Churn')
-
-# Questão 5: Quais ações podem ser tomadas para reduzir o churn?
-# Análise de ações possíveis com base nos dados coletados
-actions_to_reduce_churn = df_combined_pandas[df_combined_pandas['cancelou'] == '1'].groupby('MotivoCancelamento').size().reset_index(name='counts')
-actions_to_reduce_churn = actions_to_reduce_churn.sort_values(by='counts', ascending=False)
-px.bar(actions_to_reduce_churn, x='MotivoCancelamento', y='counts', title='Motivos de Cancelamento e Ações para Reduzir Churn').show()
 ```
