@@ -27,6 +27,9 @@ Para realizar a análise de churn de clientes, vamos criar um conjunto de tabela
 | Motivo Cancelamento     | STRING        | Motivo do cancelamento         | N/A          | N/A          | Vários Motivos |
 | Investimento            | CURRENCY      | Investimento total             | 0            | 999999,99    | N/A            |
 
+Esquema da tabela FatoCancelamento:
+![image](https://github.com/jcbertucci/datawarehouse-datasets/assets/151897238/c7a2ea7a-cfe7-4ab9-8e4a-ed26e2cc125b)
+
 
 ## Tabelas Dimensão
 
@@ -46,7 +49,10 @@ Esta tabela contém informações sobre os clientes.
 | Data Assinatura    | DATE          | Data da assinatura                      | '01-01-1900'  | '31-12-9999'  | N/A                                                                                              |
 | tempo_como_assin   | INT           | Tempo como assinante em meses           | 0             | 999           | N/A                                                                                              |
 | CPF                | object        | Número de Cadastro de Pessoa Física (CPF)| 14            | 14            | ['xxx.xxx.xxx-xx']                                                                               |
-| Nome               | object        | Nome completo do cliente                | 8             | 19            | N/A                                                                                              |
+| Nome               | object        | Nome completo do cliente                | 8             | 19            | N/A                                                                                              
+
+![image](https://github.com/jcbertucci/datawarehouse-datasets/assets/151897238/d963e858-44e6-4ba0-b926-d0d213d83e42)
+
 
 ### Tabela Dimensão (DimAssinatura)
 **Descrição:** Contém detalhes sobre as assinaturas dos clientes.
@@ -60,6 +66,8 @@ Esta tabela contém informações sobre os clientes.
 | Mensal            | CURRENCY      | Valor mensal do plano               | 0            | 9999,99      | N/A                                                                                               |
 | Valor Plano       | CURRENCY      | Valor total do plano                | 0            | 99999,99     | N/A                                                                                               |
 
+![image](https://github.com/jcbertucci/datawarehouse-datasets/assets/151897238/8bba0b31-b1fb-4493-bc95-7e819f5a0845)
+
 
 ### Tabela Dimensão (DimEstados)
 **Descrição:** Contém informações sobre os estados.
@@ -71,6 +79,8 @@ Esta tabela contém informações sobre os clientes.
 | Estados | STRING        | Nome do estado                | N/A          | N/A          | N/A      |
 | Siglas  | STRING        | Sigla do estado               | N/A          | N/A          | N/A      |
 
+![image](https://github.com/jcbertucci/datawarehouse-datasets/assets/151897238/688ab50a-d139-4550-9fe2-2e6a9ee8c4c8)
+
 
 ### Tabela Dimensão (DimDataCallCenter)
 **Descrição:** Contém informações sobre as ligações ao call center.
@@ -80,5 +90,6 @@ Esta tabela contém informações sobre os clientes.
 | ClienteID   | INT            | Identificador único do cliente      | 1             | 999999        | N/A      |
 | DataLigacao | DATE           | Data da ligação ao call center      | '01-01-1900'  | '31-12-9999'  | N/A      |
 
+![image](https://github.com/jcbertucci/datawarehouse-datasets/assets/151897238/af357fb1-42b9-4161-8a38-43ea13cd3f07)
 
 
