@@ -1,10 +1,11 @@
-# 3.Análise de churn por estado:
-Quais Estados estão mais associados ao churn?
+# 3.Quais Estados estão mais associados ao churn?
+Código usado para obter a análise:
 ```
 df_estado_churn = df_combined.groupby('Estados')['cancelou'].mean().reset_index()
 fig_estado = px.bar(df_estado_churn, x='Estados', y='cancelou', title='Taxa de Churn por Estado')
 fig_estado.show()
 ```
+Print do resultado:
 ![image](https://github.com/jcbertucci/datawarehouse-datasets/assets/151897238/7af4a9bb-357f-4c0a-9be2-7dec74472f82)
 ### Análises:
 #### O gráfico mostra que a taxa de churn é alta e consistentemente semelhante entre todos os estados. Isso sugere que as causas do churn são amplamente sistêmicas. Focar em resolver problemas comuns a todos os clientes, juntamente com algumas ações específicas regionais, pode ajudar a reduzir o churn de forma mais eficaz. A implementação de melhorias contínuas no serviço e atendimento ao cliente será crucial para alcançar uma redução significativa no churn.
@@ -31,11 +32,11 @@ Programas de Retenção Personalizados:
 
 >  Desenvolver programas de retenção que abordem as necessidades e expectativas comuns dos clientes em todas as regiões. Isso pode incluir melhorias no atendimento ao cliente, revisão de planos de preços, introdução de novos benefícios ou serviços, etc.<br>
 #### **Iniciativas Regionais Específicas:**
-Embora a variação entre estados seja pequena, investigar se existem fatores regionais específicos (como condições econômicas, concorrência local, etc.) que podem estar afetando o churn em certos estados ligeiramente mais do que outros. Iniciativas regionais específicas podem ser implementadas com base nesses insights.<br><br>
-**Feedback e Engajamento:**
-Implementar mecanismos de feedback para entender melhor as necessidades e preocupações dos clientes em diferentes regiões. Engajar os clientes regularmente através de pesquisas de satisfação e ações proativas para resolver problemas antes que eles levem ao churn.<br><br>
-**Monitoramento Contínuo:**
-Continuar monitorando as taxas de churn por estado após implementar as mudanças para avaliar a eficácia das estratégias adotadas e fazer ajustes conforme necessário.
+> Embora a variação entre estados seja pequena, investigar se existem fatores regionais específicos (como condições econômicas, concorrência local, etc.) que podem estar afetando o churn em certos estados ligeiramente mais do que outros. Iniciativas regionais específicas podem ser implementadas com base nesses insights.<br><br>
+#### **Feedback e Engajamento:**
+> Implementar mecanismos de feedback para entender melhor as necessidades e preocupações dos clientes em diferentes regiões. Engajar os clientes regularmente através de pesquisas de satisfação e ações proativas para resolver problemas antes que eles levem ao churn.<br><br>
+#### **Monitoramento Contínuo:**
+> Continuar monitorando as taxas de churn por estado após implementar as mudanças para avaliar a eficácia das estratégias adotadas e fazer ajustes conforme necessário.
 
 
 
