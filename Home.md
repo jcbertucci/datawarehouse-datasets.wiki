@@ -2,9 +2,13 @@
 ### 1. Problema: Identificar os fatores que influenciam o cancelamento de assinaturas e prever quais clientes têm maior probabilidade de cancelar suas assinaturas.
 #### Perguntas:
 #### A) Quais características dos clientes estão mais associadas ao cancelamento?
+[resposta 1](https://github.com/jcbertucci/datawarehouse-datasets/wiki/Resposta-1)
 #### B) A Análise temporal de ligações ao call center por cliente tem relação com churn?
+[resposta 2](https://github.com/jcbertucci/datawarehouse-datasets/wiki/Resposta-2)
 #### C) Quais Estados estão mais associados ao churn?
+[resposta 3](https://github.com/jcbertucci/datawarehouse-datasets/wiki/Resposta-3)
 #### D) Os motivos de cancelamento estão relacionados ao churn?
+[resposta 4](https://github.com/jcbertucci/datawarehouse-datasets/wiki/Resposta-4)
 
 Foram realizadas análises gerais e específicas incluindo "insights" para resolução.<br>
 As análises e insights seguem em cada resposta respectiva.
