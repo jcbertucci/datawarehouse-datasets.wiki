@@ -102,8 +102,10 @@ chaves_primarias, chaves_estrangeiras = inferir_chaves(tabelas_carregadas)
 
 print("Chaves Primárias:", chaves_primarias)
 print("Chaves Estrangeiras:", chaves_estrangeiras)
-
 ```
+Print do resultado: 
+![image](https://github.com/jcbertucci/datawarehouse-datasets/assets/151897238/a5730ecb-2731-425a-93b4-94159c90bd84)
+
 ## 5. Análise de Qualidade de Dados
 ```
 # Analisar a qualidade dos dados
