@@ -1,7 +1,6 @@
 # Análise de Churn de Clientes
-## Foram realizadas análises gerais e específicas incluindo "insights" para resolução.<br>
-As análises e insights seguem em cada resposta respectiva.
-Para responder a primeira pergunta usei a análise de correlação somada a uma análise do histograma de cancelamento por atributo.
+## As análises e insights seguem em cada resposta respectiva.
+> Para responder a primeira pergunta usei a **ANÁLISE DE CORRELAÇÃO** somada a uma análise do histograma de cancelamento por atributo.
 
 ### 1. Problema: Identificar os fatores que influenciam o churns e prever quais clientes têm maior probabilidade de cancelar suas assinaturas.
 #### Perguntas:
