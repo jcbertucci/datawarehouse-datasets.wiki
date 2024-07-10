@@ -2,7 +2,7 @@
 ### 1. Problema: Identificar os fatores que influenciam o cancelamento de assinaturas e prever quais clientes têm maior probabilidade de cancelar suas assinaturas.
 #### Perguntas:
 #### A) Quais características dos clientes estão mais associadas ao cancelamento?
-#### B) Como o comportamento de uso influencia o cancelamento?
+#### B) Análise temporal de ligações ao call center por cliente e relação com churn?
 #### C) Qual é a relação entre o tempo como cliente e a probabilidade de cancelamento?
 #### D) Como diferentes tipos de assinatura e durações de contrato afetam o cancelamento?
 
