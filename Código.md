@@ -159,11 +159,22 @@ df_combined = spark.sql("""
 ```# Salvar os dados combinados em um destino final
 df_combined.write.mode("overwrite").parquet("/mnt/data/final_combined_data.parquet")
 ```
-## 7. Análises de Cancelamento por Atributo 
-```# Convertendo para pandas DataFrame para análise
+## 7. Análises de Cancelamento por Atributo com display de percentual de cancelamento com filtro e sem filtro.
+```# Exibição da distribuição geral de cancelamento
+print("Distribuição geral de cancelamento:")
 df_combined = df_combined.toPandas()
 display(df_combined['cancelou'].value_counts(normalize='true'))
 print("\n" + "-"*50 + "\n")
+df_combined = df_combined[df_combined['duracao_contrato']!= "Monthly"]
+df_combined = df_combined[df_combined['Mensal']< 120]
+df_combined = df_combined[df_combined['Investimento']< 1000]
+df_combined = df_combined[df_combined['ligacoes_callcenter']< 5]
+df_combined = df_combined[df_combined['Dias_de_atraso']<= 20]
+df_combined = df_combined[df_combined['Idade']<= 50]
+df_combined = df_combined[df_combined['meses_ultima_interacao']<= 15]
+print("Distribuição de cancelamento após aplicar medidas:")
+display(df_combined['cancelou'].value_counts(normalize='true'))
+
 
 # Amostrar os dados para evitar exceder o limite de tamanho
 df_sample = df_combined.sample(n=1000, random_state=1)  # Ajuste o número conforme necessário
