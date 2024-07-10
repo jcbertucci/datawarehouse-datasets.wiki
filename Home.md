@@ -23,4 +23,6 @@ Análise de correlação para identificar relações entre variáveis.
 Construção de um modelo preditivo (e.g., regressão logística) para prever o cancelamento.
 
 #Pipeline feito com Databricks Community com método Spark
+### 4. ETL - código comentado
+[ETL_cod](https://github.com/jcbertucci/datawarehouse-datasets/wiki/C%C3%B3digo)
 
