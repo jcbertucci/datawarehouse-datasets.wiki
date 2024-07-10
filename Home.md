@@ -1,4 +1,8 @@
 # Análise de Churn de Clientes
+## Foram realizadas análises gerais e específicas incluindo "insights" para resolução.<br>
+As análises e insights seguem em cada resposta respectiva.
+Para responder a primeira pergunta usei a análise de correlação somada a uma análise do histograma de cancelamento por atributo.
+
 ### 1. Problema: Identificar os fatores que influenciam o churns e prever quais clientes têm maior probabilidade de cancelar suas assinaturas.
 #### Perguntas:
 #### A) Quais características dos clientes estão mais associadas ao cancelamento?
@@ -9,11 +13,6 @@
 [resposta 3](https://github.com/jcbertucci/datawarehouse-datasets/wiki/Resposta-3)
 #### D) Os motivos de cancelamento estão relacionados ao churn?
 [resposta 4](https://github.com/jcbertucci/datawarehouse-datasets/wiki/Resposta-4)
-
-Foram realizadas análises gerais e específicas incluindo "insights" para resolução.<br>
-As análises e insights seguem em cada resposta respectiva.
-
-
 
 ### 2. Base de Dados:
 #### A base de dados definida possui 5 tabelas, (1) Fato e (4) Dimensão e foram todas carregadas no GitHub:
