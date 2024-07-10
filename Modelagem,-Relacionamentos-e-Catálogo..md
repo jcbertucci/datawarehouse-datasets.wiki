@@ -1,7 +1,7 @@
 ## Diagrama de Modelagem 
 ![image](https://github.com/jcbertucci/datawarehouse-datasets/assets/151897238/855d671d-b947-4f78-8c33-7490241d2916)
 
-Para realizar a análise de churn de clientes, vamos criar um conjunto de tabelas fato e dimensão, seguindo o modelo de Star Schema. Adicionalmente, iremos incluir os valores máximos e mínimos permitidos para cada campo e os domínios, para garantir a integridade e qualidade dos dados.
+Para realizar a análise de churn de clientes, vamos usar um conjunto de tabelas fato e dimensão, seguindo o modelo de Star Schema. Iremos incluir os valores máximos e mínimos permitidos para cada campo e os domínios, para garantir a integridade e qualidade dos dados e conforme solicitado no projeto.
 
 ## Relações e Cardinalidade
 #### •	DimEstados (1) - (N) DimCliente: Cada estado pode ter múltiplos clientes.
