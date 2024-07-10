@@ -12,9 +12,7 @@ Para realizar a análise de churn de clientes, vamos criar um conjunto de tabela
 ## Catálogo de Dados
 ### Visão Macro das Tabelas(detalhada no catálogo)
 ![image](https://github.com/jcbertucci/datawarehouse-datasets/assets/151897238/44ff50aa-9471-47cf-a395-8fd2e8c2e8ac)
-[Catalogo](https://github.com/jcbertucci/datawarehouse-datasets/blob/main/Cat%C3%A1logo%20Churn.xlsx)
-<br>
-[Cod_catalogo](https://github.com/jcbertucci/datawarehouse-datasets/wiki/C%C3%B3digo-que-cria-os-cat%C3%A1logos.)
+
 #### Tabela Fato (FatoCancelamento)
 **Descrição:** Contém as medidas e referências às dimensões, relacionadas aos cancelamentos de clientes.
 
