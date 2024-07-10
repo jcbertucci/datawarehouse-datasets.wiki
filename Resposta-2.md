@@ -1,10 +1,12 @@
 # 2.A Análise temporal de ligações ao call center por cliente tem relação com churn?
+Código usado para obter a análise:
 ```
 df_combined['DataLigacao'] = pd.to_datetime(df_combined['DataLigacao'])
 df_temporal = df_combined.groupby(['DataLigacao', 'cancelou']).size().unstack(fill_value=0)
 fig_temporal = px.line(df_temporal, title='Ligações ao Call Center por Data e Churn')
 fig_temporal.show()
 ```
+Print do resultado:
 ![image](https://github.com/jcbertucci/datawarehouse-datasets/assets/151897238/599067ac-5bad-4f22-b441-6c721d0cb111)
 
 ### Análises:
@@ -28,17 +30,17 @@ Insatisfação: Os clientes que acabam cancelando (linha vermelha) tendem a liga
 Busca por Suporte: Esses clientes podem estar buscando resolver problemas, esclarecer dúvidas ou reclamar de algum aspecto do serviço.
 
 ### Insights e Recomendações:
-* Monitorar e Melhorar o Atendimento ao Cliente.
+#### Monitorar e Melhorar o Atendimento ao Cliente.
 
-* Qualidade do Atendimento:
+#### Qualidade do Atendimento:
 >  A alta frequência de ligações entre clientes que cancelam pode sugerir que o atendimento atual não está resolvendo os problemas de forma eficaz. Revisar os processos de atendimento ao cliente e investir em treinamento pode ajudar a reduzir a insatisfação.
-* Tempo de Resolução: 
+#### Tempo de Resolução: 
 > Garantir que os problemas sejam resolvidos na primeira ligação ou o mais rápido possível pode diminuir a necessidade de múltiplas chamadas e, consequentemente, o churn.
-* Identificar Problemas Comuns:
+#### Identificar Problemas Comuns:
  > Analisar o conteúdo e as causas das ligações pode fornecer insights valiosos sobre os principais problemas enfrentados pelos clientes. Focar na resolução desses problemas específicos pode ter um impacto direto na redução do churn.
-* Proatividade no Atendimento:
+#### Proatividade no Atendimento:
 > Feedback Regular: Implementar sistemas de feedback proativo, como pesquisas de satisfação após o atendimento, pode ajudar a identificar e resolver problemas antes que o cliente decida cancelar.
-* Engajamento Personalizado:
+#### Engajamento Personalizado:
 >  Usar dados de ligações para identificar clientes em risco de churn e oferecer um atendimento mais personalizado pode melhorar a retenção.
-* Ferramentas de Autoatendimento:
+#### Ferramentas de Autoatendimento:
 > Recursos Online: Melhorar e promover o uso de recursos de autoatendimento, como FAQs, chatbots e tutoriais online, pode ajudar a reduzir a carga do call center e proporcionar aos clientes uma forma rápida e eficiente de resolver problemas.
