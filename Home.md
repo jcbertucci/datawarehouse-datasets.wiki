@@ -2,9 +2,11 @@
 ### 1. Problema: Identificar os fatores que influenciam o cancelamento de assinaturas e prever quais clientes têm maior probabilidade de cancelar suas assinaturas.
 #### Perguntas:
 #### A) Quais características dos clientes estão mais associadas ao cancelamento?
-#### B) Análise temporal de ligações ao call center por cliente e relação com churn?
-#### C) Qual é a relação entre o tempo como cliente e a probabilidade de cancelamento?
-#### D) Como diferentes tipos de assinatura e durações de contrato afetam o cancelamento?
+#### B) A Análise temporal de ligações ao call center por cliente tem relação com churn?
+#### C) Quais Estados estão mais associados ao churn?
+#### D) Os motivos de cancelamento estão relacionados ao churn?
+
+
 
 ### 2. Base de Dados:
 #### A base de dados definida possui 5 tabelas, (1) Fato e (4) Dimensão e foram todas carregadas no GitHub:
