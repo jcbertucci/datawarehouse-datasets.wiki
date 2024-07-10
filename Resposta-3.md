@@ -1,5 +1,5 @@
-# 3.Análise temporal usando gráficos de séries temporais.
-Questão 3: Análise de churn por estado.
+# 3.Análise de churn por estado:
+Quais Estados estão mais associados ao churn?
 ```
 df_estado_churn = df_combined.groupby('Estados')['cancelou'].mean().reset_index()
 fig_estado = px.bar(df_estado_churn, x='Estados', y='cancelou', title='Taxa de Churn por Estado')
