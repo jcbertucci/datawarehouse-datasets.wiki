@@ -44,4 +44,14 @@ df_combined = df_combined[df_combined['meses_ultima_interacao']<= 15]
 print("Distribuição de cancelamento após aplicar medidas:")
 display(df_combined['cancelou'].value_counts(normalize='true'))
 ```
-
+### Insights e Recomendações:
+#### Revisar Preços: 
+> Considere ajustar as políticas de preços ou oferecer descontos para reduzir o impacto das mensalidades altas no churn.<br>
+#### Incentivar Pagamentos Pontuais: 
+> Implementar programas de incentivo para pagamentos pontuais e enviar lembretes automáticos para evitar atrasos.<br>
+#### Melhorar Atendimento ao Cliente: 
+>  Investir em treinamento e melhoria dos processos do call center para resolver problemas mais rapidamente e aumentar a satisfação do cliente.<br>
+#### Engajamento: 
+> Desenvolver estratégias para aumentar o engajamento contínuo dos clientes, especialmente aqueles que não interagem há algum tempo.<br>
+#### Analisar Investimento e Valor do Plano: 
+> Investigar mais a fundo os motivos que levam clientes com maiores investimentos a cancelar e continuar oferecendo valor agregado para clientes de planos mais caros.
