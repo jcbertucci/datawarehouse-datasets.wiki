@@ -92,4 +92,18 @@ Esta tabela contém informações sobre os clientes.
 
 ![image](https://github.com/jcbertucci/datawarehouse-datasets/assets/151897238/af357fb1-42b9-4161-8a38-43ea13cd3f07)
 
+### Código que traz Análise do esquema das tabelas.
+```
+for name, df in dataframes.items():
+    if df is not None:
+        df.columns = df.columns.str.strip()  # Remover espaços extras dos nomes das colunas
+        spark_df = spark.createDataFrame(df)
+        spark_df.createOrReplaceTempView(name)
+        print(f"Esquema da tabela {name}:")
+        spark_df.printSchema()  # Imprimir o esquema da tabela
+    else:
+        print(f"Erro ao carregar a tabela {name}")
 
+# Exibir as tabelas carregadas
+spark.sql("SHOW TABLES").show()
+```
