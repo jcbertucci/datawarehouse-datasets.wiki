@@ -1,6 +1,8 @@
 ## Diagrama de Modelagem 
 ![image](https://github.com/jcbertucci/datawarehouse-datasets/assets/151897238/855d671d-b947-4f78-8c33-7490241d2916)
 
+Para realizar a análise de churn de clientes, vamos criar um conjunto de tabelas fato e dimensão, seguindo o modelo de Star Schema. Adicionalmente, iremos incluir os valores máximos e mínimos permitidos para cada campo e os domínios, para garantir a integridade e qualidade dos dados.
+
 ## Relações e Cardinalidade
 #### •	DimEstados (1) - (N) DimCliente: Cada estado pode ter múltiplos clientes.
 #### •	DimCliente (1) - (N) DimAssinatura: Cada cliente pode ter múltiplas assinaturas.
@@ -16,60 +18,69 @@
 #### Tabela Fato (FatoCancelamento)
 **Descrição:** Contém as medidas e referências às dimensões, relacionadas aos cancelamentos de clientes.
 
-| Atributo               | Descrição                               |
-|------------------------|-----------------------------------------|
-| ClienteID              | Identificador único do cliente          |
-| ligacoes_callcenter    | Número de ligações ao call center       |
-| Dias de atraso         | Número de dias de atraso                |
-| meses_ultima_interacao | Meses desde a última interação          |
-| cancelou               | Indicador de cancelamento (Booleano)    |
-| Data Cancelamento      | Data do cancelamento                    |
-| Investimento           | Investimento total                      |
-| Motivo Cancelamento    | Motivo do cancelamento                  |
-### Tabela Dimensão (DimCliente)
-**Descrição:** Contém informações detalhadas sobre os clientes.
+| Campo                   | Tipo de Dados | Descrição                      | Valor Mínimo | Valor Máximo | Domínios       |
+|-------------------------|---------------|--------------------------------|--------------|--------------|----------------|
+| ClienteID               | INT           | Identificador único do cliente | 1            | 999999       | N/A            |
+| ligacoes_callcenter     | INT           | Número de ligações ao call center | 0         | 9999         | N/A            |
+| Dias_de_atraso          | INT           | Número de dias de atraso       | 0            | 365          | N/A            |
+| meses_ultima_interacao  | INT           | Meses desde a última interação | 0            | 120          | N/A            |
+| cancelou                | BOOLEAN       | Indicador de cancelamento      | 0            | 1            | N/A            |
+| DataCancelamento        | DATE          | Data do cancelamento           | '01-01-1900' | '31-12-9999' | N/A            |
+| Motivo Cancelamento     | STRING        | Motivo do cancelamento         | N/A          | N/A          | Vários Motivos |
+| Investimento            | CURRENCY      | Investimento total             | 0            | 999999,99    | N/A            |
 
-| Atributo           | Descrição                                         |
-|--------------------|---------------------------------------------------|
-| ClienteID          | Identificador único do cliente                    |
-| AssinID            | Identificador do plano                            |
-| Idade              | Idade do cliente                                  |
-| sexo               | Sexo do cliente                                   |
-| EstadoID           | Identificador do estado do cliente                |
-| Assinatura         | Tipo de assinatura do cliente                     |
-| Tipo Assinatura    | Frequência de cobrança da assinatura              |
-| Tipo de Plano      | Tipo de plano                                     |
-| Data Assinatura    | Data da assinatura                                |
-| tempo_como_assin   | Tempo como assinante em meses                     |
-| CPF                | Identificador de CPF por cliente                  |
-| Nome               | Nome do Cliente                                   |
+
+## Tabelas Dimensão
+
+### 1. Dimensão Cliente (DimCliente):
+Esta tabela contém informações sobre os clientes.
+
+| Campo              | Tipo de Dados | Descrição                               | Valor Mínimo  | Valor Máximo  | Domínios                                                                                         |
+|--------------------|---------------|-----------------------------------------|---------------|---------------|--------------------------------------------------------------------------------------------------|
+| ClienteID          | INT           | Identificador único do cliente          | 1             | 999999        | N/A                                                                                              |
+| Idade              | INT           | Idade do cliente                        | 0             | 120           | N/A                                                                                              |
+| sexo               | STRING        | Sexo do cliente                         | N/A           | N/A           | Male, Female                                                                                     |
+| EstadoID           | INT           | Identificador do estado do cliente      | 1             | 27            | N/A                                                                                              |
+| Assinatura         | STRING        | Tipo de assinatura do cliente           | N/A           | N/A           | Basic, Standard, Premium                                                                         |
+| Tipo Assinatura    | STRING        | Frequência de cobrança da assinatura    | N/A           | N/A           | Monthly, Quarterly, Annual                                                                       |
+| Tipo de Plano      | STRING        | Tipo de plano                           | N/A           | N/A           | BasicMonthly, BasicQuarterly, BasicAnnual, StandardMonthly, StandardQuarterly, StandardAnnual, PremiumMonthly, PremiumQuarterly, PremiumAnnual |
+| AssinID            | INT           | Identificador do plano                  | 1             | 9999          | N/A                                                                                              |
+| Data Assinatura    | DATE          | Data da assinatura                      | '01-01-1900'  | '31-12-9999'  | N/A                                                                                              |
+| tempo_como_assin   | INT           | Tempo como assinante em meses           | 0             | 999           | N/A                                                                                              |
+| CPF                | object        | Número de Cadastro de Pessoa Física (CPF)| 14            | 14            | ['xxx.xxx.xxx-xx']                                                                               |
+| Nome               | object        | Nome completo do cliente                | 8             | 19            | N/A                                                                                              |
+
 ### Tabela Dimensão (DimAssinatura)
 **Descrição:** Contém detalhes sobre as assinaturas dos clientes.
 
-| Atributo           | Descrição                       |
-|--------------------|---------------------------------|
-| AssinID            | Identificador único da assinatura|
-| assinatura         | Nome da assinatura              |
-| duracao_contrato   | Duração do contrato             |
-| tipo de plano      | Tipo de plano                   |
-| Mensal             | Valor mensal do plano           |
-| Valor Plano        | Valor total do plano            |
+| Campo             | Tipo de Dados | Descrição                           | Valor Mínimo | Valor Máximo | Domínios                                                                                          |
+|-------------------|---------------|-------------------------------------|--------------|--------------|---------------------------------------------------------------------------------------------------|
+| AssinID           | INT           | Identificador único da assinatura   | 1            | 999999       | N/A                                                                                               |
+| assinatura        | STRING        | Nome da assinatura                  | N/A          | N/A          | Basic, Standard, Premium                                                                          |
+| duracao_contrato  | STRING        | Duração do contrato                 | N/A          | N/A          | Monthly, Quarterly, Annual                                                                        |
+| tipo de plano     | STRING        | Tipo de plano                       | N/A          | N/A          | BasicMonthly, BasicQuarterly, BasicAnnual, StandardMonthly, StandardQuarterly, StandardAnnual, PremiumMonthly, PremiumQuarterly, PremiumAnnual |
+| Mensal            | CURRENCY      | Valor mensal do plano               | 0            | 9999,99      | N/A                                                                                               |
+| Valor Plano       | CURRENCY      | Valor total do plano                | 0            | 99999,99     | N/A                                                                                               |
+
 
 ### Tabela Dimensão (DimEstados)
 **Descrição:** Contém informações sobre os estados.
 
-| Atributo           | Descrição               |
-|--------------------|-------------------------|
-| EstadoID           | Identificador único do estado |
-| Estados            | Nome do estado          |
-| Siglas             | Sigla do estado         |
+
+| Campo   | Tipo de Dados | Descrição                     | Valor Mínimo | Valor Máximo | Domínios |
+|---------|---------------|-------------------------------|--------------|--------------|----------|
+| EstadoID| INT           | Identificador único do estado | 1            | 27           | N/A      |
+| Estados | STRING        | Nome do estado                | N/A          | N/A          | N/A      |
+| Siglas  | STRING        | Sigla do estado               | N/A          | N/A          | N/A      |
+
 
 ### Tabela Dimensão (DimDataCallCenter)
 **Descrição:** Contém informações sobre as ligações ao call center.
 
-| Atributo           | Descrição                         |
-|--------------------|-----------------------------------|
-| ClienteID          | Identificador único do cliente    |
-| DataLigacao        | Data da ligação ao call center    |
+| Campo       | Tipo de Dados | Descrição                           | Valor Mínimo  | Valor Máximo  | Domínios |
+|-------------|----------------|-------------------------------------|---------------|---------------|----------|
+| ClienteID   | INT            | Identificador único do cliente      | 1             | 999999        | N/A      |
+| DataLigacao | DATE           | Data da ligação ao call center      | '01-01-1900'  | '31-12-9999'  | N/A      |
+
 
 
