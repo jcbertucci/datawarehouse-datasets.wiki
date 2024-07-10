@@ -1,4 +1,5 @@
 # Questão 1: Quais características dos clientes estão mais associadas ao churn?
+## Análise de Correlação
 Código usado para obter a análise:
 ```
 correlation_matrix = df_combined.corr()
