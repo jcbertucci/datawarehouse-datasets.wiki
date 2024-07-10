@@ -1,8 +1,10 @@
 ```
+# Instalar bibliotecas necessárias
 !pip install openpyxl
 !pip install -U kaleido
 !pip install plotly
 !pip install git+https://github.com/plotly/Kaleido.git
+!pip install scikit-learn
 
 import os
 import requests
@@ -15,6 +17,13 @@ from plotly.graph_objects import Figure
 from kaleido.scopes.plotly import PlotlyScope
 from pyspark.sql.types import StringType
 from pyspark.sql.functions import count, when, isnull
+
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.metrics import accuracy_score, confusion_matrix, classification_report, roc_auc_score, roc_curve
+import seaborn as sns
+import matplotlib.pyplot as plt
 
 # Verificar e criar diretório /mnt/data/ se necessário
 path = "/mnt/data/"
@@ -69,7 +78,7 @@ for name, df in dataframes.items():
 
 # Exibir as tabelas carregadas
 spark.sql("SHOW TABLES").show()
-#verificar necessidade de tratamento
+
 # Inferir chaves primárias e estrangeiras
 def inferir_chaves(tabelas):
     chaves_primarias = {}
@@ -142,28 +151,28 @@ df_combined = spark.sql("""
     LEFT JOIN DimDataCallCenter d ON f.ClienteID = d.ClienteID
 """)
 
-#Carga final
+# Carga final
 # Salvar os dados combinados em um destino final
 df_combined.write.mode("overwrite").parquet("/mnt/data/final_combined_data.parquet")
 
 # Convertendo para pandas DataFrame para análise
-#df_combined = df_combined.toPandas()
+df_combined = df_combined.toPandas()
 
 # Exibição da distribuição geral de cancelamento
 print("Distribuição geral de cancelamento:")
-df_combined = df_combined.toPandas()
-display(df_combined['cancelou'].value_counts(normalize='true'))
+display(df_combined['cancelou'].value_counts(normalize=True))
 print("\n" + "-"*50 + "\n")
-df_combined = df_combined[df_combined['duracao_contrato']!= "Monthly"]
-df_combined = df_combined[df_combined['Mensal']< 120]
-df_combined = df_combined[df_combined['Investimento']< 1000]
-df_combined = df_combined[df_combined['ligacoes_callcenter']< 5]
-df_combined = df_combined[df_combined['Dias_de_atraso']<= 20]
-df_combined = df_combined[df_combined['Idade']<= 50]
-df_combined = df_combined[df_combined['meses_ultima_interacao']<= 15]
-print("Distribuição de cancelamento após aplicar medidas:")
-display(df_combined['cancelou'].value_counts(normalize='true'))
 
+# Aplicando filtros de limpeza de dados
+df_combined = df_combined[df_combined['duracao_contrato'] != "Monthly"]
+df_combined = df_combined[df_combined['Mensal'] < 120]
+df_combined = df_combined[df_combined['Investimento'] < 1000]
+df_combined = df_combined[df_combined['ligacoes_callcenter'] < 5]
+df_combined = df_combined[df_combined['Dias_de_atraso'] <= 20]
+df_combined = df_combined[df_combined['Idade'] <= 50]
+df_combined = df_combined[df_combined['meses_ultima_interacao'] <= 15]
+print("Distribuição de cancelamento após aplicar medidas:")
+display(df_combined['cancelou'].value_counts(normalize=True))
 
 # Amostrar os dados para evitar exceder o limite de tamanho
 df_sample = df_combined.sample(n=1000, random_state=1)  # Ajuste o número conforme necessário
@@ -183,5 +192,98 @@ for coluna in df_sample.columns:
         grafico.show()
 
 print("Análise e gráficos salvos com sucesso.")
+
+# Preparação dos dados para os modelos de Regressão Logística e Árvore de Decisão
+# Selecionar as colunas relevantes para a predição
+colunas_relevantes = [
+    'ligacoes_callcenter', 'Dias_de_atraso', 'meses_ultima_interacao', 'Investimento', 'Idade', 'sexo', 
+    'TipoAssinatura', 'TipoPlano', 'tempo_como_assin', 'duracao_contrato', 'Mensal', 'ValorPlano', 'Estados', 'UF'
+]
+df_model = df_combined[colunas_relevantes + ['cancelou']]
+
+# Converter variáveis categóricas em variáveis dummy
+df_model = pd.get_dummies(df_model, columns=['sexo', 'TipoAssinatura', 'TipoPlano', 'duracao_contrato', 'Estados', 'UF'], drop_first=True)
+
+# Separar variáveis independentes (X) e dependentes (y)
+X = df_model.drop('cancelou', axis=1)
+y = df_model['cancelou']
+
+# Dividir os dados em conjunto de treinamento e teste
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)
+
+# Treinar o modelo de Regressão Logística
+modelo_lr = LogisticRegression(max_iter=1000)
+modelo_lr.fit(X_train, y_train)
+
+# Fazer previsões com Regressão Logística
+y_pred_lr = modelo_lr.predict(X_test)
+
+# Avaliar o modelo de Regressão Logística
+print("Acurácia Regressão Logística:", accuracy_score(y_test, y_pred_lr))
+print("Relatório de Classificação Regressão Logística:")
+print(classification_report(y_test, y_pred_lr))
+
+# Matriz de confusão Regressão Logística
+matriz_confusao_lr = confusion_matrix(y_test, y_pred_lr)
+sns.heatmap(matriz_confusao_lr, annot=True, fmt='d', cmap='Blues')
+plt.xlabel('Previsto')
+plt.ylabel('Real')
+plt.title('Matriz de Confusão - Regressão Logística')
+plt.show()
+
+# Curva ROC para Regressão Logística
+fpr, tpr, _ = roc_curve(y_test, modelo_lr.predict_proba(X_test)[:,1])
+roc_auc = roc_auc_score(y_test, y_pred_lr)
+plt.plot(fpr, tpr, label='Curva ROC (área = %0.2f)' % roc_auc)
+plt.plot([0, 1], [0, 1], 'k--')
+plt.xlabel('Taxa de Falsos Positivos')
+plt.ylabel('Taxa de Verdadeiros Positivos')
+plt.title('Curva ROC - Regressão Logística')
+plt.legend(loc='lower right')
+plt.show()
+
+# Treinar o modelo de Árvore de Decisão
+modelo_dt = DecisionTreeClassifier(random_state=42)
+modelo_dt.fit(X_train, y_train)
+
+# Fazer previsões com Árvore de Decisão
+y_pred_dt = modelo_dt.predict(X_test)
+
+# Avaliar o modelo de Árvore de Decisão
+print("Acurácia Árvore de Decisão:", accuracy_score(y_test, y_pred_dt))
+print("Relatório de Classificação Árvore de Decisão:")
+print(classification_report(y_test, y_pred_dt))
+
+# Matriz de confusão Árvore de Decisão
+matriz_confusao_dt = confusion_matrix(y_test, y_pred_dt)
+sns.heatmap(matriz_confusao_dt, annot=True, fmt='d', cmap='Blues')
+plt.xlabel('Previsto')
+plt.ylabel('Real')
+plt.title('Matriz de Confusão - Árvore de Decisão')
+plt.show()
+
+# Curva ROC para Árvore de Decisão
+fpr, tpr, _ = roc_curve(y_test, modelo_dt.predict_proba(X_test)[:,1])
+roc_auc = roc_auc_score(y_test, y_pred_dt)
+plt.plot(fpr, tpr, label='Curva ROC (área = %0.2f)' % roc_auc)
+plt.plot([0, 1], [0, 1], 'k--')
+plt.xlabel('Taxa de Falsos Positivos')
+plt.ylabel('Taxa de Verdadeiros Positivos')
+plt.title('Curva ROC - Árvore de Decisão')
+plt.legend(loc='lower right')
+plt.show()
+
+# Prever clientes com maior potencial de cancelamento usando o modelo de Árvore de Decisão
+# Reconstruir df_model para garantir que todas as colunas estejam presentes
+df_model = df_combined[colunas_relevantes + ['cancelou']]
+df_model = pd.get_dummies(df_model, columns=['sexo', 'TipoAssinatura', 'TipoPlano', 'duracao_contrato', 'Estados', 'UF'], drop_first=True)
+
+# Prever probabilidades de cancelamento
+df_combined['proba_cancelamento'] = modelo_dt.predict_proba(df_model.drop('cancelou', axis=1))[:, 1]
+clientes_com_potencial_de_cancelamento = df_combined[df_combined['proba_cancelamento'] > 0.8]
+
+# Exibir os 10 principais clientes com maior potencial de cancelamento
+print("Top 10 clientes com maior potencial de cancelamento:")
+display(clientes_com_potencial_de_cancelamento[['ClienteID', 'proba_cancelamento']].sort_values(by='proba_cancelamento', ascending=False).head(10))
 
 ```
