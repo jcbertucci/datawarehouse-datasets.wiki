@@ -1,8 +1,10 @@
 # Questão 1: Quais características dos clientes estão mais associadas ao churn?
+Código usado para obter a análise:
 ```
 correlation_matrix = df_combined.corr()
 print(correlation_matrix['cancelou'].sort_values(ascending=False))
 ```
+Print do resultado: <br>
 ![image](https://github.com/jcbertucci/datawarehouse-datasets/assets/151897238/e5ce716c-84f7-4ca7-bafc-24ae453e969b)
 
 
@@ -24,10 +26,11 @@ print(correlation_matrix['cancelou'].sort_values(ascending=False))
 
 ### Resposta:
 #### As principais caraterísticas dos clientes que estão mais associadas ao churn, são: Mensal; Dias de Atraso; Ligações Call Center; Investimento; Meses ultima interação; Idade e Tempo como Assinante. 
-Analisando um filtro com esses atributos, nas métricas identificadas com o histograma. Percebemos uma reversão de cancelamento de 66% para 24%. **O que significa uma redução de 63% da Taxa de Cancelamento.**<br>
+Analisando um filtro com esses atributos, nas métricas identificadas com o histograma. Percebemos uma reversão de cancelamento de 66% para 24%. <br>
+## **O que significa uma redução de 63% da Taxa de Cancelamento.**<br>
 ![image](https://github.com/jcbertucci/datawarehouse-datasets/assets/151897238/d19b5b26-816c-4e04-b0a1-783b54392210)
 
-Filtro e análise feito nesse bloco do código completo.
+Filtro e análise feitos nesse bloco do código completo.
 ```
 # Exibição da distribuição geral de cancelamento
 print("Distribuição geral de cancelamento:")
