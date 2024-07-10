@@ -10,9 +10,9 @@ Para realizar a análise de churn de clientes, vamos criar um conjunto de tabela
 #### •	DimCliente (1) - (N) FatoCancelamento: Cada cliente pode ter múltiplos cancelamentos.
 
 ## Catálogo de Dados
-### Visão Macro das Tabelas(detalhada no catálogo)
+### Visão Macro das Tabelas
 ![image](https://github.com/jcbertucci/datawarehouse-datasets/assets/151897238/44ff50aa-9471-47cf-a395-8fd2e8c2e8ac)
-
+### Catálogo:
 #### Tabela Fato (FatoCancelamento)
 **Descrição:** Contém as medidas e referências às dimensões, relacionadas aos cancelamentos de clientes.
 
