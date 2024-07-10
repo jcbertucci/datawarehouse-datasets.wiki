@@ -6,6 +6,9 @@
 #### C) Quais Estados estão mais associados ao churn?
 #### D) Os motivos de cancelamento estão relacionados ao churn?
 
+Foram realizadas análises gerais e específicas incluindo "insights" para resolução.<br>
+As análises e insights seguem em cada resposta respectiva.
+
 
 
 ### 2. Base de Dados:
