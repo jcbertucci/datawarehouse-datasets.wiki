@@ -2,10 +2,13 @@
 [código completo sem cortes](https://github.com/jcbertucci/datawarehouse-datasets/wiki/C%C3%B3digo-Completo)
 ## 1. Tratamento de ambiente e Importações Necessárias:
 
-```!pip install openpyxl
+```
+# Instalar bibliotecas necessárias
+!pip install openpyxl
 !pip install -U kaleido
 !pip install plotly
 !pip install git+https://github.com/plotly/Kaleido.git
+!pip install scikit-learn
 
 import os
 import requests
@@ -19,6 +22,13 @@ from kaleido.scopes.plotly import PlotlyScope
 from pyspark.sql.types import StringType
 from pyspark.sql.functions import count, when, isnull
 
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.metrics import accuracy_score, confusion_matrix, classification_report, roc_auc_score, roc_curve
+import seaborn as sns
+import matplotlib.pyplot as plt
+
 # Verificar e criar diretório /mnt/data/ se necessário
 path = "/mnt/data/"
 if not os.path.exists(path):
@@ -26,7 +36,6 @@ if not os.path.exists(path):
     print(f"Criando diretório {path}")
 else:
     print(f"O diretório {path} já existe.")
-
 ```
 ## 2. Coleta
 ### * Este bloco baixa e carrega os arquivos XLSX dos URLs do GitHub e carrega em DataFrames.
@@ -161,7 +170,7 @@ df_combined = spark.sql("""
 ```# Salvar os dados combinados em um destino final
 df_combined.write.mode("overwrite").parquet("/mnt/data/final_combined_data.parquet")
 ```
-## 7. Análises de Cancelamento por Atributo com display de percentual de cancelamento com filtro e sem filtro.
+## 7. Análises de Cancelamento por Atributo, com display de percentual de cancelamento, com filtro e sem filtro.
 ```# Exibição da distribuição geral de cancelamento
 print("Distribuição geral de cancelamento:")
 df_combined = df_combined.toPandas()
