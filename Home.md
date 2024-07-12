@@ -1,8 +1,12 @@
 # Análise de Churn de Clientes
-## As análises, respostas e soluções seguem em cada resposta respectiva.
 
 ### 1. OBJETIVO: Identificar os fatores que influenciam o churn e prever quais clientes têm maior probabilidade de cancelar suas assinaturas.
+Nesta documentação você poderá navegar detalhadamente no pipeline executado bem como terá acesso ao código sem cortes.<br>
+O Pipeline possui: COLETA, MODELAGEM, CARGA E ANÁLISE.<br>
+Foi utilizado o Databricks versão community para executar o código.
+
 #### Perguntas:
+>As análises, respostas e soluções seguem em cada resposta respectiva.
 #### A) Quais características dos clientes estão mais associadas ao cancelamento?
 [resposta 1](https://github.com/jcbertucci/datawarehouse-datasets/wiki/Resposta-1)
 #### B) A Análise temporal de ligações ao call center por cliente tem relação com churn?
