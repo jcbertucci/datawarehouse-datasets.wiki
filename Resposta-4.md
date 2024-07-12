@@ -9,8 +9,10 @@ fig_motivo.show()
 ```
 Print do resultado:
 ![image](https://github.com/jcbertucci/datawarehouse-datasets/assets/151897238/d37c7469-23a2-49e0-8e31-120dcc696889)
-### Análises:
+### Resposta:
 #### O gráfico mostra que os principais motivos de cancelamento são variados, com "Outro", "Muito Caro" e "Insatisfação" sendo os mais frequentes. Para reduzir o churn, é necessário abordar essas áreas específicas através de uma melhor compreensão dos motivos "Outro", revisão de preços, melhoria da satisfação do cliente e implementação de programas de fidelidade. A coleta contínua de feedback e a ação proativa sobre as preocupações dos clientes são essenciais para melhorar a retenção a longo prazo.<br>
+### Análises:
+
 Eixo Y (NumeroCancelamentos): Representa o número de cancelamentos.<br>
 Eixo X (MotivoCancelamento): Representa os motivos declarados pelos clientes para o cancelamento do serviço.<br>
 #### Observações:
