@@ -5,9 +5,29 @@
 
 Nesta documentação você poderá navegar detalhadamente no pipeline executado bem como terá acesso ao **código sem cortes**.<br>
 
-> O Pipeline possui: COLETA, MODELAGEM, CARGA E ANÁLISE.<br>
+O Pipeline possui: COLETA, MODELAGEM, CARGA E ANÁLISE.<br>
+As seguintes informações foram coletadas com código_ conforme segue no Notebook no Databricks 
+[Notebook](https://databricks-prod-cloudfront.cloud.databricks.com/public/4027ec902e239c93eaaa8714f173bcfc/2119130910003572/3608314656485938/1632602246551414/latest.html)<br>
+* Tratamento de ambiente e Importações Necessárias.
+* Coleta.
+* Esquema das tabelas.
+* Análises de PK e FK.
+* Distribuição de Valores Categóricos.
+* Primeira Carga com Spark.
+* Análise de Qualidade de Dados.
+* JOINs.
+* Carga Final.
+* Análises de Cancelamento por Atributo, com display de percentual de cancelamento, com filtro e sem filtro.
+* Análises Preditivas e ML
+* Prever clientes com maior potencial de cancelamento usando o modelo de Árvore de Decisão
+* Análise de Correlação (Resposta 1)
+* Análise Temporal (Resposta 2)
+* Análise de Distribuição de taxa de cancelamento (Resposta 1)
+* Matriz de Confusão
+* Curva ROC
+* Top 10 clientes com maior probabilidade de cancelar
 
-> Pipeline feito no Databricks Community com método Spark.
+
 
 #### Perguntas: ( _As análises, respostas e soluções seguem em cada resposta respectiva._ )
 #### A) Quais características dos clientes estão mais associadas ao cancelamento?
