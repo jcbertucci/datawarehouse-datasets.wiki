@@ -310,7 +310,11 @@ clientes_com_potencial_de_cancelamento = df_combined[df_combined['proba_cancelam
 
 # Exibir os 10 principais clientes com maior potencial de cancelamento
 print("Top 10 clientes com maior potencial de cancelamento:")
-display(clientes_com_potencial_de_cancelamento[['ClienteID', 'proba_cancelamento']].sort_values(by='proba_cancelamento', ascending=False).head(10))
+# Remover duplicatas baseadas na coluna 'ClienteID'
+clientes_unicos = clientes_com_potencial_de_cancelamento.drop_duplicates(subset='ClienteID')
+# Classificar pelo potencial de cancelamento e exibir os 10 principais
+top_clientes = clientes_unicos[['ClienteID', 'proba_cancelamento']].sort_values(by='proba_cancelamento', ascending=False).head(10)
+display(top_clientes)
 ```
 ![image](https://github.com/user-attachments/assets/92d642ab-198a-42c8-8d89-eb5c30af6ed5)
 
