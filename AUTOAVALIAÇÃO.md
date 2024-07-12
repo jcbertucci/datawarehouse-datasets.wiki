@@ -1,5 +1,3 @@
-# AUTOAVALIAÇÃO
-
 Foi um trabalho incrível, sou Jr. no tema e muitas coisas ainda estou bem no começo, contudo após esse projeto me sinto mais confiante para os próximos desafios. Não foi fácil, foram noites e noites após o trabalho, testando, errando, corrigindo, nesse loop, por quase 20 dias seguidos. 
 Participei do grupo do Discord e dos plantões, aprendi com colegas e tentei ajudar no que podia. 
 
