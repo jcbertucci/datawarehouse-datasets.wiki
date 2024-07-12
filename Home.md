@@ -3,14 +3,13 @@
 
 ## OBJETIVO: Identificar os fatores que influenciam o churn e prever quais clientes têm maior probabilidade de cancelar suas assinaturas.
 
-Nesta documentação você poderá navegar detalhadamente no pipeline executado bem como terá acesso ao código sem cortes.<br>
+Nesta documentação você poderá navegar detalhadamente no pipeline executado bem como terá acesso ao **código sem cortes**.<br>
 
 > O Pipeline possui: COLETA, MODELAGEM, CARGA E ANÁLISE.<br>
 
 > Pipeline feito no Databricks Community com método Spark.
 
-#### Perguntas:
->As análises, respostas e soluções seguem em cada resposta respectiva.
+#### Perguntas: ( _As análises, respostas e soluções seguem em cada resposta respectiva._ )
 #### A) Quais características dos clientes estão mais associadas ao cancelamento?
 [Resposta: 1](https://github.com/jcbertucci/datawarehouse-datasets/wiki/Resposta-1)
 #### B) As ligações ao call center tem relação com churn?
