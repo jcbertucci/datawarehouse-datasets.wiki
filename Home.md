@@ -37,7 +37,7 @@ As seguintes informações foram coletadas com código_ conforme segue no Notebo
 [Resposta: 2](https://github.com/jcbertucci/datawarehouse-datasets/wiki/Resposta-2)
 #### C) Quais Estados estão mais associados ao churn?
 [Resposta: 3](https://github.com/jcbertucci/datawarehouse-datasets/wiki/Resposta-3)
-#### D) Os motivos de cancelamento estão relacionados ao churn?
+#### D) Qual a relação entre os motivos de cancelamento e o churn?
 [Resposta: 4](https://github.com/jcbertucci/datawarehouse-datasets/wiki/Resposta-4)
 
 ### 2. Base de Dados:
