@@ -21,7 +21,7 @@ Foi utilizado o Databricks versão community para executar o código e montar o 
 [Resposta: 4](https://github.com/jcbertucci/datawarehouse-datasets/wiki/Resposta-4)
 
 ### 2. Base de Dados:
-#### A base de dados definida possui 5 tabelas, (1) Fato e (4) Dimensão e foram todas carregadas no GitHub:
+#### A base de dados definida possui 5 tabelas, (1) Fato e (4) de Dimensão e foram todas alocadas no GitHub:
 
 ```https://raw.githubusercontent.com/jcbertucci/datawarehouse-datasets/main/DimCliente.xlsx
  https://raw.githubusercontent.com/jcbertucci/datawarehouse-datasets/main/DimAssinatura.xlsx
