@@ -2,8 +2,10 @@
 
 ### 1. OBJETIVO: Identificar os fatores que influenciam o churn e prever quais clientes têm maior probabilidade de cancelar suas assinaturas.
 Nesta documentação você poderá navegar detalhadamente no pipeline executado bem como terá acesso ao código sem cortes.<br>
+
 O Pipeline possui: COLETA, MODELAGEM, CARGA E ANÁLISE.<br>
-Foi utilizado o Databricks versão community para executar o código.
+
+Foi utilizado o Databricks versão community para executar o código e montar o pipeline.
 
 #### Perguntas:
 >As análises, respostas e soluções seguem em cada resposta respectiva.
