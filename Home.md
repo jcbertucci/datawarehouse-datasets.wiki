@@ -1,7 +1,7 @@
 # Análise de Churn de Clientes
 ## As análises, respostas e soluções seguem em cada resposta respectiva.
 
-### 1. OBJETIVO: Identificar os fatores que influenciam o churns e prever quais clientes têm maior probabilidade de cancelar suas assinaturas.
+### 1. OBJETIVO: Identificar os fatores que influenciam o churn e prever quais clientes têm maior probabilidade de cancelar suas assinaturas.
 #### Perguntas:
 #### A) Quais características dos clientes estão mais associadas ao cancelamento?
 [resposta 1](https://github.com/jcbertucci/datawarehouse-datasets/wiki/Resposta-1)
