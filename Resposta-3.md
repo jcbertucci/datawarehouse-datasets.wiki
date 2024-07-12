@@ -7,9 +7,10 @@ fig_estado.show()
 ```
 Print do resultado:
 ![image](https://github.com/jcbertucci/datawarehouse-datasets/assets/151897238/7af4a9bb-357f-4c0a-9be2-7dec74472f82)
-### Análises:
-#### O gráfico mostra que a taxa de churn é alta e consistentemente semelhante entre todos os estados. Isso sugere que as causas do churn são amplamente sistêmicas. Focar em resolver problemas comuns a todos os clientes, juntamente com algumas ações específicas regionais, pode ajudar a reduzir o churn de forma mais eficaz. A implementação de melhorias contínuas no serviço e atendimento ao cliente será crucial para alcançar uma redução significativa no churn.
+### Resposta:
+#### O gráfico mostra que a taxa de churn é alta e consistentemente semelhante entre todos os estados. Isso sugere que as causas do churn são amplamente sistêmicas. Porém não vemos uma relação de um determinado Estado específico com o churn, o que denota que devemos atuar em outras esferas a fim de reduzir o cancelamento.
 
+### Análises:
 Eixo Y (cancelou): Representa a taxa de churn, ou seja, a proporção de clientes que cancelaram o serviço.<br>
 Eixo X (Estados): Representa os estados do Brasil.<br>
 Observações:<br>
