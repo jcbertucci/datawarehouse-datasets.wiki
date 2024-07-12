@@ -1,4 +1,5 @@
-# Análise de Churn de Clientes
+# MVP - Engenharia de Dados 
+## Análise de Churn de Clientes
 
 ### 1. OBJETIVO: Identificar os fatores que influenciam o churn e prever quais clientes têm maior probabilidade de cancelar suas assinaturas.
 Nesta documentação você poderá navegar detalhadamente no pipeline executado bem como terá acesso ao código sem cortes.<br>
