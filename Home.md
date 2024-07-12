@@ -13,7 +13,7 @@ Foi utilizado o Databricks versão community para executar o código e montar o 
 >As análises, respostas e soluções seguem em cada resposta respectiva.
 #### A) Quais características dos clientes estão mais associadas ao cancelamento?
 [resposta 1](https://github.com/jcbertucci/datawarehouse-datasets/wiki/Resposta-1)
-#### B) A Análise temporal de ligações ao call center por cliente tem relação com churn?
+#### B) As ligações ao call center tem relação com churn?
 [resposta 2](https://github.com/jcbertucci/datawarehouse-datasets/wiki/Resposta-2)
 #### C) Quais Estados estão mais associados ao churn?
 [resposta 3](https://github.com/jcbertucci/datawarehouse-datasets/wiki/Resposta-3)
