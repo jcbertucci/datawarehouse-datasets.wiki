@@ -30,7 +30,7 @@ Foi utilizado o Databricks versão community para executar o código e montar o 
  https://raw.githubusercontent.com/jcbertucci/datawarehouse-datasets/main/Fato_Cancelamento.xlsx
 ```
 ### 3. Modelagem, Relacionamentos e Catálogo:
-[Modelagem](https://github.com/jcbertucci/datawarehouse-datasets/wiki/Modelagem,-Relacionamentos-e-Cat%C3%A1logo.)
+[Modelagem](https://github.com/jcbertucci/datawarehouse-datasets/wiki/Modelagem,-Relacionamentos-e-Cat%C3%A1logo)
  
 Análise descritiva para entender a distribuição das variáveis (idade, sexo, tempo como cliente, etc.).
 Análise de correlação para identificar relações entre variáveis.
