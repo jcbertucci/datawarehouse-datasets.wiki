@@ -39,6 +39,6 @@ Programas de Retenção Personalizados:
 #### **Monitoramento Contínuo:**
 > Continuar monitorando as taxas de churn por estado após implementar as mudanças para avaliar a eficácia das estratégias adotadas e fazer ajustes conforme necessário.
 
-
+[Home](https://github.com/jcbertucci/datawarehouse-datasets/wiki)
 
 
