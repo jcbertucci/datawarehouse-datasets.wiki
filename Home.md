@@ -6,27 +6,29 @@
 Nesta documentação você poderá navegar detalhadamente no pipeline,  terá acesso ao **Código Comentado, ao  **Notebook** e **Código Completo**.<br>
 
 O Pipeline possui: COLETA, MODELAGEM, CARGA E ANÁLISE.<br>
-As seguintes informações foram coletadas com código_ conforme segue no Notebook no Databricks 
->>>> Clique no Link >>> [NOTEBOOK](https://databricks-prod-cloudfront.cloud.databricks.com/public/4027ec902e239c93eaaa8714f173bcfc/2119130910003572/3608314656485938/1632602246551414/latest.html)<br>
-* Tratamento de ambiente e Importações Necessárias.
-* Coleta.
-* Esquema das tabelas.
-* Análises de PK e FK.
-* Distribuição de Valores Categóricos.
-* Primeira Carga com Spark.
-* Análise de Qualidade de Dados.
-* JOINs.
-* Carga Final.
-* Análises de Cancelamento por Atributo, com display de percentual de cancelamento, com filtro e sem filtro.
-* Análises Preditivas e ML
-* Prever clientes com maior potencial de cancelamento usando o modelo de Árvore de Decisão
-* Análise de Correlação (Resposta 1)
-* Análise Temporal (Resposta 2)
-* Análise de Distribuição de taxa de cancelamento (Resposta 1)
-* Matriz de Confusão
-* Curva ROC
-* Top 10 clientes com maior probabilidade de cancelar
-*  SELECT dos Top 10 Clientes
+Veja o Notebook executado: >>>> Clique no Link >>> [NOTEBOOK](https://databricks-prod-cloudfront.cloud.databricks.com/public/4027ec902e239c93eaaa8714f173bcfc/2119130910003572/3608314656485938/1632602246551414/latest.html)<br>
+
+### No código você irá encontrar blocos com as seguintes funções: 
+
+  1. Tratamento de ambiente e Importações Necessárias.
+  2. Coleta.
+  3. Esquema das tabelas.
+  4. Análises de PK e FK.
+  5. Distribuição de Valores Categóricos.
+  6. Primeira Carga com Spark.
+  7. Análise de Qualidade de Dados.
+  8. JOINs.
+  9. Carga Final.
+  10. Análises de Cancelamento por Atributo, com display de percentual de cancelamento, com filtro e sem filtro.
+  11. Análises Preditivas e ML
+  12. Prever clientes com maior potencial de cancelamento usando o modelo de Árvore de Decisão
+  13. Análise de Correlação (Resposta 1)
+  14. Análise Temporal (Resposta 2)
+  15. Análise de Distribuição de taxa de cancelamento (Resposta 1)
+  16. Matriz de Confusão
+  17. Curva ROC
+  18. Top 10 clientes com maior probabilidade de cancelar
+  SELECT dos Top 10 Clientes
 
 
 
