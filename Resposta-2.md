@@ -9,8 +9,10 @@ fig_temporal.show()
 Print do resultado:
 ![image](https://github.com/jcbertucci/datawarehouse-datasets/assets/151897238/599067ac-5bad-4f22-b441-6c721d0cb111)
 
-### Análises:
-#### O gráfico sugere uma forte correlação entre o alto volume de ligações ao call center e o churn. Focando em melhorar a experiência de atendimento ao cliente, resolvendo problemas de forma eficaz e proativa, e oferecendo ferramentas de autoatendimento, é possível reduzir significativamente o churn. Essas ações ajudarão a melhorar a satisfação do cliente e a retenção a longo prazo.<br>
+### Resposta:
+#### O gráfico sugere uma forte correlação entre o alto volume de ligações ao call center e o churn. 
+
+### Análises
 Eixo Y (value): Representa o número de ligações ao call center.<br>
 Eixo X (DataLigacao): Representa a data das ligações.<br>
 Linhas Coloridas:<br>
