@@ -77,7 +77,7 @@ Esta tabela contém informações sobre os clientes.
 |---------|---------------|-------------------------------|--------------|--------------|----------|
 | EstadoID| INT           | Identificador único do estado | 1            | 27           | N/A      |
 | Estados | STRING        | Nome do estado                | N/A          | N/A          | N/A      |
-| Siglas  | STRING        | Sigla do estado               | N/A          | N/A          | N/A      |
+| UF  | STRING        | Sigla do estado               | N/A          | N/A          | N/A      |
 
 ![image](https://github.com/jcbertucci/datawarehouse-datasets/assets/151897238/688ab50a-d139-4550-9fe2-2e6a9ee8c4c8)
 
