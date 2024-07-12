@@ -1,3 +1,5 @@
+Acesse o >>>> [NOTEBOOK](https://databricks-prod-cloudfront.cloud.databricks.com/public/4027ec902e239c93eaaa8714f173bcfc/2119130910003572/3608314656485938/1632602246551414/latest.html)
+
 ```
 # Instalar bibliotecas necessárias
 !pip install openpyxl
@@ -280,10 +282,99 @@ df_model = pd.get_dummies(df_model, columns=['sexo', 'TipoAssinatura', 'TipoPlan
 
 # Prever probabilidades de cancelamento
 df_combined['proba_cancelamento'] = modelo_dt.predict_proba(df_model.drop('cancelou', axis=1))[:, 1]
+
+# Selecionar clientes com potencial de cancelamento acima de 0.8 e remover duplicatas
 clientes_com_potencial_de_cancelamento = df_combined[df_combined['proba_cancelamento'] > 0.8]
+clientes_unicos = clientes_com_potencial_de_cancelamento.drop_duplicates(subset='ClienteID')
 
-# Exibir os 10 principais clientes com maior potencial de cancelamento
+# Classificar pelo potencial de cancelamento e exibir os 10 principais
+top_clientes = clientes_unicos[['ClienteID', 'proba_cancelamento']].sort_values(by='proba_cancelamento', ascending=False).head(10)
 print("Top 10 clientes com maior potencial de cancelamento:")
-display(clientes_com_potencial_de_cancelamento[['ClienteID', 'proba_cancelamento']].sort_values(by='proba_cancelamento', ascending=False).head(10))
+display(top_clientes)
 
+# Gerar lista de IDs dos top clientes
+top_clientes_ids = top_clientes['ClienteID'].tolist()
+
+# Criar a view temporária para df_combined no Spark
+spark_df_combined = spark.createDataFrame(df_combined)
+spark_df_combined.createOrReplaceTempView("df_combined_view")
+
+# Gerar o SQL para obter as informações detalhadas dos top clientes sem duplicidade
+query = f"""
+WITH RankedClients AS (
+    SELECT 
+        f.ClienteID, 
+        c.AssinID, 
+        c.EstadoID,
+        f.ligacoes_callcenter, 
+        f.Dias_de_atraso, 
+        f.meses_ultima_interacao, 
+        f.cancelou, 
+        f.DataCancelamento,
+        f.MotivoCancelamento, 
+        f.Investimento,
+        c.Idade, 
+        c.sexo, 
+        c.Assinatura, 
+        c.TipoAssinatura, 
+        c.TipoPlano, 
+        c.DataAssinatura, 
+        c.tempo_como_assin,
+        a.assinatura AS assinatura_nome, 
+        a.duracao_contrato, 
+        a.TipoPlano AS plano_tipo, 
+        a.Mensal, 
+        a.ValorPlano,
+        e.Estados, 
+        e.UF,
+        d.DataLigacao,
+        f.proba_cancelamento,
+        ROW_NUMBER() OVER (PARTITION BY f.ClienteID ORDER BY f.proba_cancelamento DESC) as row_num
+    FROM df_combined_view f
+    LEFT JOIN DimCliente c ON f.ClienteID = c.ClienteID
+    LEFT JOIN DimAssinatura a ON c.AssinID = a.AssinID
+    LEFT JOIN DimEstados e ON c.EstadoID = e.EstadoID
+    LEFT JOIN DimDataCallCenter d ON f.ClienteID = d.ClienteID
+    WHERE f.ClienteID IN ({','.join(map(str, top_clientes_ids))})
+)
+SELECT * FROM RankedClients WHERE row_num = 1
+"""
+
+# Executar a consulta e exibir os resultados
+top_clientes_info = spark.sql(query)
+top_clientes_info.show()
+
+# Converter os resultados do Spark DataFrame para um Pandas DataFrame
+top_clientes_info_pandas = top_clientes_info.toPandas()
+
+# Estilizar a tabela usando Pandas
+styled_table = top_clientes_info_pandas.style.set_table_styles(
+    [{'selector': 'th', 'props': [('font-weight', 'bold'), ('background-color', '#f2f2f2')]}]
+).set_properties(**{
+    'background-color': '#ffffff',
+    'color': 'black',
+    'border-color': 'black',
+    'border-width': '1px',
+    'border-style': 'solid',
+    'border-collapse': 'collapse',
+}).set_caption('Top 10 Clientes com Maior Potencial de Cancelamento')
+
+# Exibir a tabela estilizada
+display(HTML(styled_table.render()))
+```
+```
+correlation_matrix = df_combined.corr()
+print(correlation_matrix['cancelou'].sort_values(ascending=False))
+``` 
+
+```
+df_estado_churn = df_combined.groupby('Estados')['cancelou'].mean().reset_index()
+fig_estado = px.bar(df_estado_churn, x='Estados', y='cancelou', title='Taxa de Churn por Estado')
+fig_estado.show()
+```
+```
+df_motivo_cancelamento = df_combined['MotivoCancelamento'].value_counts().reset_index()
+df_motivo_cancelamento.columns = ['MotivoCancelamento', 'NumeroCancelamentos']
+fig_motivo = px.bar(df_motivo_cancelamento, x='MotivoCancelamento', y='NumeroCancelamentos', title='Motivos de Cancelamento')
+fig_motivo.show()
 ```
