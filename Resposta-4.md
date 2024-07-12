@@ -37,3 +37,5 @@ Análise de Texto: Se houver dados textuais disponíveis (como comentários ou d
 > Benefícios para Clientes Fiéis: Desenvolver um programa de fidelidade que ofereça benefícios tangíveis para clientes de longa data pode ajudar a reduzir o churn, especialmente entre aqueles que consideram o serviço muito caro ou estão insatisfeitos.
 #### Feedback Contínuo:
 > Engajamento com o Cliente: Estabelecer canais de feedback contínuos para que os clientes possam expressar suas preocupações antes de decidirem cancelar. Isso pode incluir pesquisas de saída, e-mails de acompanhamento após interações com o atendimento ao cliente e fóruns de discussão.
+
+[Home](https://github.com/jcbertucci/datawarehouse-datasets/wiki)
