@@ -5,9 +5,9 @@
 
 Nesta documentação você poderá navegar detalhadamente no pipeline executado bem como terá acesso ao código sem cortes.<br>
 
-O Pipeline possui: COLETA, MODELAGEM, CARGA E ANÁLISE.<br>
+> O Pipeline possui: COLETA, MODELAGEM, CARGA E ANÁLISE.<br>
 
-Foi utilizado o Databricks versão community para executar o código e montar o pipeline.
+> Pipeline feito no Databricks Community com método Spark.
 
 #### Perguntas:
 >As análises, respostas e soluções seguem em cada resposta respectiva.
@@ -32,11 +32,6 @@ Foi utilizado o Databricks versão community para executar o código e montar o 
 ### 3. Modelagem, Relacionamentos e Catálogo:
 [Modelagem](https://github.com/jcbertucci/datawarehouse-datasets/wiki/Modelagem,-Relacionamentos-e-Cat%C3%A1logo)
  
-Análise descritiva para entender a distribuição das variáveis (idade, sexo, tempo como cliente, etc.).
-Análise de correlação para identificar relações entre variáveis.
-Construção de um modelo preditivo (e.g., regressão logística) para prever o cancelamento.
-
-#Pipeline feito com Databricks Community com método Spark
 ### 4. ETL - código comentado
 [Cod_Comentado](https://github.com/jcbertucci/datawarehouse-datasets/wiki/C%C3%B3digo-Comentado)
 
