@@ -7,7 +7,7 @@ Nesta documentação você poderá navegar detalhadamente no pipeline executado 
 
 O Pipeline possui: COLETA, MODELAGEM, CARGA E ANÁLISE.<br>
 As seguintes informações foram coletadas com código_ conforme segue no Notebook no Databricks 
->>>> Clique no LInk >>> [NOTEBOOK](https://databricks-prod-cloudfront.cloud.databricks.com/public/4027ec902e239c93eaaa8714f173bcfc/2119130910003572/3608314656485938/1632602246551414/latest.html)<br>
+>>>> Clique no Link >>> [NOTEBOOK](https://databricks-prod-cloudfront.cloud.databricks.com/public/4027ec902e239c93eaaa8714f173bcfc/2119130910003572/3608314656485938/1632602246551414/latest.html)<br>
 * Tratamento de ambiente e Importações Necessárias.
 * Coleta.
 * Esquema das tabelas.
