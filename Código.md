@@ -38,7 +38,7 @@ else:
     print(f"O diretório {path} já existe.")
 ```
 ## 2. Coleta
-### * Este bloco baixa e carrega os arquivos XLSX dos URLs do GitHub e carrega em DataFrames.
+### * Este bloco baixa os arquivos XLSX dos URLs do GitHub e carrega em DataFrames.
 ```
 # Função para baixar arquivos XLSX do GitHub
 def baixar_arquivo_github(url):
@@ -185,8 +185,9 @@ df_combined = df_combined[df_combined['Idade']<= 50]
 df_combined = df_combined[df_combined['meses_ultima_interacao']<= 15]
 print("Distribuição de cancelamento após aplicar medidas:")
 display(df_combined['cancelou'].value_counts(normalize='true'))
-
-
+```
+![image](https://github.com/user-attachments/assets/4da78ae2-6cdf-40f0-ad56-1838efd34320)
+```
 # Amostrar os dados para evitar exceder o limite de tamanho
 df_sample = df_combined.sample(n=1000, random_state=1)  # Ajuste o número conforme necessário
 
@@ -207,3 +208,110 @@ for coluna in df_sample.columns:
 print("Análise e gráficos salvos com sucesso.")
 
 ```
+# 8. Análises Preditivas e ML
+## Escolha do método
+### Preparação dos dados para os modelos de Regressão Logística e Árvore de Decisão
+```
+# Preparação dos dados para os modelos de Regressão Logística e Árvore de Decisão
+# Selecionar as colunas relevantes para a predição
+colunas_relevantes = [
+    'ligacoes_callcenter', 'Dias_de_atraso', 'meses_ultima_interacao', 'Investimento', 'Idade', 'sexo', 
+    'TipoAssinatura', 'TipoPlano', 'tempo_como_assin', 'duracao_contrato', 'Mensal', 'ValorPlano', 'Estados', 'UF'
+]
+df_model = df_combined[colunas_relevantes + ['cancelou']]
+
+# Converter variáveis categóricas em variáveis dummy
+df_model = pd.get_dummies(df_model, columns=['sexo', 'TipoAssinatura', 'TipoPlano', 'duracao_contrato', 'Estados', 'UF'], drop_first=True)
+
+# Separar variáveis independentes (X) e dependentes (y)
+X = df_model.drop('cancelou', axis=1)
+y = df_model['cancelou']
+
+# Dividir os dados em conjunto de treinamento e teste
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)
+
+# Treinar o modelo de Regressão Logística
+modelo_lr = LogisticRegression(max_iter=1000)
+modelo_lr.fit(X_train, y_train)
+
+# Fazer previsões com Regressão Logística
+y_pred_lr = modelo_lr.predict(X_test)
+
+# Avaliar o modelo de Regressão Logística
+print("Acurácia Regressão Logística:", accuracy_score(y_test, y_pred_lr))
+print("Relatório de Classificação Regressão Logística:")
+print(classification_report(y_test, y_pred_lr))
+
+# Matriz de confusão Regressão Logística
+matriz_confusao_lr = confusion_matrix(y_test, y_pred_lr)
+sns.heatmap(matriz_confusao_lr, annot=True, fmt='d', cmap='Blues')
+plt.xlabel('Previsto')
+plt.ylabel('Real')
+plt.title('Matriz de Confusão - Regressão Logística')
+plt.show()
+
+# Curva ROC para Regressão Logística
+fpr, tpr, _ = roc_curve(y_test, modelo_lr.predict_proba(X_test)[:,1])
+roc_auc = roc_auc_score(y_test, y_pred_lr)
+plt.plot(fpr, tpr, label='Curva ROC (área = %0.2f)' % roc_auc)
+plt.plot([0, 1], [0, 1], 'k--')
+plt.xlabel('Taxa de Falsos Positivos')
+plt.ylabel('Taxa de Verdadeiros Positivos')
+plt.title('Curva ROC - Regressão Logística')
+plt.legend(loc='lower right')
+plt.show()
+
+# Treinar o modelo de Árvore de Decisão
+modelo_dt = DecisionTreeClassifier(random_state=42)
+modelo_dt.fit(X_train, y_train)
+
+# Fazer previsões com Árvore de Decisão
+y_pred_dt = modelo_dt.predict(X_test)
+
+# Avaliar o modelo de Árvore de Decisão
+print("Acurácia Árvore de Decisão:", accuracy_score(y_test, y_pred_dt))
+print("Relatório de Classificação Árvore de Decisão:")
+print(classification_report(y_test, y_pred_dt))
+
+# Matriz de confusão Árvore de Decisão
+matriz_confusao_dt = confusion_matrix(y_test, y_pred_dt)
+sns.heatmap(matriz_confusao_dt, annot=True, fmt='d', cmap='Blues')
+plt.xlabel('Previsto')
+plt.ylabel('Real')
+plt.title('Matriz de Confusão - Árvore de Decisão')
+plt.show()
+
+# Curva ROC para Árvore de Decisão
+fpr, tpr, _ = roc_curve(y_test, modelo_dt.predict_proba(X_test)[:,1])
+roc_auc = roc_auc_score(y_test, y_pred_dt)
+plt.plot(fpr, tpr, label='Curva ROC (área = %0.2f)' % roc_auc)
+plt.plot([0, 1], [0, 1], 'k--')
+plt.xlabel('Taxa de Falsos Positivos')
+plt.ylabel('Taxa de Verdadeiros Positivos')
+plt.title('Curva ROC - Árvore de Decisão')
+plt.legend(loc='lower right')
+plt.show()
+```
+### Devido à alta acurácia percebida com a Árvore de decisão, este foi o modelo escolhido.
+ 
+![image](https://github.com/user-attachments/assets/7ce4b9a2-7d90-40d3-aea7-7be9d96ef2d2)
+
+![image](https://github.com/user-attachments/assets/a9362c18-c399-49ef-bdbd-7423083e3448)
+
+# 9. Prever clientes com maior potencial de cancelamento usando o modelo de Árvore de Decisão
+```
+# Reconstruir df_model para garantir que todas as colunas estejam presentes
+df_model = df_combined[colunas_relevantes + ['cancelou']]
+df_model = pd.get_dummies(df_model, columns=['sexo', 'TipoAssinatura', 'TipoPlano', 'duracao_contrato', 'Estados', 'UF'], drop_first=True)
+
+# Prever probabilidades de cancelamento
+df_combined['proba_cancelamento'] = modelo_dt.predict_proba(df_model.drop('cancelou', axis=1))[:, 1]
+clientes_com_potencial_de_cancelamento = df_combined[df_combined['proba_cancelamento'] > 0.8]
+
+# Exibir os 10 principais clientes com maior potencial de cancelamento
+print("Top 10 clientes com maior potencial de cancelamento:")
+display(clientes_com_potencial_de_cancelamento[['ClienteID', 'proba_cancelamento']].sort_values(by='proba_cancelamento', ascending=False).head(10))
+```
+![image](https://github.com/user-attachments/assets/92d642ab-198a-42c8-8d89-eb5c30af6ed5)
+
+
