@@ -59,3 +59,5 @@ display(df_combined['cancelou'].value_counts(normalize='true'))
 > Desenvolver estratégias para aumentar o engajamento contínuo dos clientes, especialmente aqueles que não interagem há algum tempo.<br>
 #### Analisar Investimento e Valor do Plano: 
 > Investigar mais a fundo os motivos que levam clientes com maiores investimentos a cancelar e continuar oferecendo valor agregado para clientes de planos mais caros.
+
+[Home](https://github.com/jcbertucci/datawarehouse-datasets/wiki)
