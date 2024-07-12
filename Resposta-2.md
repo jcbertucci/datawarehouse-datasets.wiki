@@ -1,4 +1,4 @@
-# 2.A Análise temporal de ligações ao call center por cliente tem relação com churn?
+# 2.As ligações ao call center tem relação com churn?
 Código usado para obter a análise:
 ```
 df_combined['DataLigacao'] = pd.to_datetime(df_combined['DataLigacao'])
