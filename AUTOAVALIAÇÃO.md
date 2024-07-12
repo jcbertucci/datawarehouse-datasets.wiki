@@ -5,5 +5,5 @@ _Se teve algo que poderia lhes passar um feedback_- Senti falta de uma orientaç
 
 Fato é que correndo atrás aprendi bastante e estou particularmente contente com o que conquistei, acredito ter conseguido superar minhas próprias limitações com muita pesquisa e tentativa-erro.
 
-Falando sobre o trabalho eu procurei seguir cada passo das orientações do MVP, com todo o pipeline e no final ainda busquei utilizar um pouco do aprendido no MVP passado sobre ML e busquei análises preditivas de clientes com maior probabilidade de cancelamento. 
+Falando sobre o trabalho eu procurei seguir cada passo das orientações do MVP, com todo o pipeline e no final ainda busquei utilizar um pouco do aprendido no MVP passado sobre ML e busquei análises preditivas de clientes com maior probabilidade de cancelamento. Todas as soluções foram comentadas na parte final das Respostas, sob o título de Insights e Recomendações.
 
