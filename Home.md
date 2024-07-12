@@ -12,13 +12,13 @@ Foi utilizado o Databricks versão community para executar o código e montar o 
 #### Perguntas:
 >As análises, respostas e soluções seguem em cada resposta respectiva.
 #### A) Quais características dos clientes estão mais associadas ao cancelamento?
-[R: 1](https://github.com/jcbertucci/datawarehouse-datasets/wiki/Resposta-1)
+[Resposta: 1](https://github.com/jcbertucci/datawarehouse-datasets/wiki/Resposta-1)
 #### B) As ligações ao call center tem relação com churn?
-[R: 2](https://github.com/jcbertucci/datawarehouse-datasets/wiki/Resposta-2)
+[Resposta: 2](https://github.com/jcbertucci/datawarehouse-datasets/wiki/Resposta-2)
 #### C) Quais Estados estão mais associados ao churn?
-[R: 3](https://github.com/jcbertucci/datawarehouse-datasets/wiki/Resposta-3)
+[Resposta: 3](https://github.com/jcbertucci/datawarehouse-datasets/wiki/Resposta-3)
 #### D) Os motivos de cancelamento estão relacionados ao churn?
-[R: 4](https://github.com/jcbertucci/datawarehouse-datasets/wiki/Resposta-4)
+[Resposta: 4](https://github.com/jcbertucci/datawarehouse-datasets/wiki/Resposta-4)
 
 ### 2. Base de Dados:
 #### A base de dados definida possui 5 tabelas, (1) Fato e (4) Dimensão e foram todas carregadas no GitHub:
