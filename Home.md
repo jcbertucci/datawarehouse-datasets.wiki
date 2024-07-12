@@ -45,7 +45,7 @@ Identificar os fatores que influenciam o churn e prever quais clientes têm maio
 ### D) Qual a relação entre os motivos de cancelamento e o churn?
 [Resposta: 4](https://github.com/jcbertucci/datawarehouse-datasets/wiki/Resposta-4)
 
-## Base de Dados:
+## Base de Dados
 #### A base de dados definida possui 5 tabelas, (1) Fato e (4) de Dimensão e foram todas alocadas no GitHub:
 
 ```https://raw.githubusercontent.com/jcbertucci/datawarehouse-datasets/main/DimCliente.xlsx
@@ -54,7 +54,7 @@ Identificar os fatores que influenciam o churn e prever quais clientes têm maio
  https://raw.githubusercontent.com/jcbertucci/datawarehouse-datasets/main/DimEstados.xlsx
  https://raw.githubusercontent.com/jcbertucci/datawarehouse-datasets/main/Fato_Cancelamento.xlsx
 ```
-## Modelagem, Relacionamentos e Catálogo:
+## Modelagem, Relacionamentos e Catálogo
 [Modelagem](https://github.com/jcbertucci/datawarehouse-datasets/wiki/Modelagem,-Relacionamentos-e-Cat%C3%A1logo)
  
 ## ETL - código comentado
