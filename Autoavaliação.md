@@ -8,3 +8,4 @@ Apesar das dificuldades, o esforço investido foi recompensador. Acredito ter su
 
 Todas as soluções desenvolvidas foram discutidas na seção final das respostas, sob o título "Insights e Recomendações." Essa experiência não apenas ampliou meu conhecimento técnico, mas também reforçou minha capacidade de resolução de problemas e minha resiliência diante de desafios complexos.
 
+[Home](https://github.com/jcbertucci/datawarehouse-datasets/wiki)
