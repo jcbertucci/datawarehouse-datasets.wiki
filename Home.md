@@ -26,6 +26,7 @@ As seguintes informações foram coletadas com código_ conforme segue no Notebo
 * Matriz de Confusão
 * Curva ROC
 * Top 10 clientes com maior probabilidade de cancelar
+*  SELECT dos Top 10 Clientes
 
 
 
