@@ -46,3 +46,5 @@ Busca por Suporte: Esses clientes podem estar buscando resolver problemas, escla
 >  Usar dados de ligações para identificar clientes em risco de churn e oferecer um atendimento mais personalizado pode melhorar a retenção.
 #### Ferramentas de Autoatendimento:
 > Recursos Online: Melhorar e promover o uso de recursos de autoatendimento, como FAQs, chatbots e tutoriais online, pode ajudar a reduzir a carga do call center e proporcionar aos clientes uma forma rápida e eficiente de resolver problemas.
+
+[Home](https://github.com/jcbertucci/datawarehouse-datasets/wiki)
